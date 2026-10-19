@@ -1,0 +1,407 @@
+/* =========================================
+   ARTNEST TREASURES — FOOTER (all pages)
+   Three columns (Website · Say Hello · Follow), a full-width
+   ARTNEST TREASURES wordmark, and a base line — after the business
+   card, with its faint half-mandala on the right.
+   ========================================= */
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  /* plain brand Forest Green, ivory type */
+  background: var(--color-brand-forest-green);
+  color: var(--color-brand-warm-ivory);
+}
+
+/* faint half-mandala line art at the right edge, like the card */
+.site-footer__mandala {
+  position: absolute;
+  top: 50%;
+  right: calc(min(62vw, 860px) / -2);
+  width: min(62vw, 860px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  top: 38%;
+  transform: translateY(-50%);
+  opacity: 0.55;
+  /* fades toward its inner edge so the Follow links stay clear */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 8%, rgba(0, 0, 0, 0.35) 28%, #000 46%),
+    linear-gradient(180deg, #000 55%, transparent 82%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 8%, rgba(0, 0, 0, 0.35) 28%, #000 46%),
+    linear-gradient(180deg, #000 55%, transparent 82%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* dot colours for the footer mandala (js/footer.js) */
+.site-footer__mandala .dt--ivory  { fill: var(--color-brand-warm-ivory); }
+.site-footer__mandala .dt--sand   { fill: var(--color-neutral-warm-sand); }
+.site-footer__mandala .dt--sage   { fill: var(--color-neutral-soft-sage); }
+.site-footer__mandala .dt--orange { fill: #E07A4E; } /* Burnt Orange, lifted for the green */
+.site-footer__mandala .dt--gold   { fill: #E3B865; }
+
+.site-footer__inner {
+  position: relative;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding: var(--space-9) var(--container-padding-desktop) var(--space-6);
+}
+
+.site-footer__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-7);
+}
+
+.site-footer__heading {
+  margin: 0 0 var(--space-5);
+  line-height: 1;
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-brand-warm-ivory);
+}
+
+/* brand line above the contact note, in the display serif */
+.site-footer__quote {
+  max-width: 28rem;
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--color-brand-warm-ivory);
+}
+
+.site-footer__lead {
+  max-width: 26rem;
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+}
+
+.site-footer__links {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__links a {
+  position: relative;
+  display: inline-block;
+  line-height: 1.2;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 236, 0.84);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.site-footer__links--contact a {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-warm-ivory);
+}
+
+.site-footer__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-standard);
+}
+
+.site-footer__links a:hover {
+  color: var(--color-neutral-warm-sand);
+}
+
+.site-footer__links a:hover::after {
+  transform: scaleX(1);
+}
+
+.site-footer__links a:focus-visible {
+  outline: 2px solid var(--color-brand-warm-ivory);
+  outline-offset: 4px;
+}
+
+.site-footer__col--follow {
+  position: relative;
+  justify-self: end;
+  text-align: right;
+}
+
+.site-footer__cols,
+.site-footer__wordmark,
+.site-footer__base {
+  position: relative;
+  z-index: 1;
+}
+
+/* the big wordmark: sized by js/footer.js to fill the content width */
+.site-footer__wordmark {
+  display: table; /* shrink-wraps the text so its true width can be measured */
+  margin: var(--space-10) 0 var(--space-5);
+  font-family: var(--font-display);
+  font-size: 9.2vw;
+  font-weight: var(--font-weight-display);
+  line-height: 0.84;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-brand-warm-ivory);
+}
+
+/* word gap (whitespace between the two spans is dropped in table layout) */
+.site-footer__wordmark span:first-child {
+  margin-right: 0.26em;
+}
+
+.site-footer__base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  padding-right: 72px; /* clear of the back-to-top button */
+  border-top: 1px solid rgba(248, 245, 236, 0.18);
+  font-size: var(--font-size-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 236, 0.8);
+}
+
+.site-footer__base p {
+  margin: 0;
+}
+
+.site-footer__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: #E07A4E;
+  vertical-align: 1px;
+}
+
+/* ---------- Back to top (all pages) ---------- */
+
+.to-top {
+  position: fixed;
+  right: clamp(var(--space-4), 2.5vw, var(--space-6));
+  bottom: clamp(var(--space-4), 2.5vw, var(--space-6));
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-brand-burnt-orange);
+  color: #fff;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease,
+    visibility 0s linear 300ms,
+    background-color var(--transition-fast);
+}
+
+.to-top svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html.show-to-top .to-top {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease,
+    visibility 0s,
+    background-color var(--transition-fast);
+}
+
+html.menu-open .to-top {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.to-top:hover {
+  background-color: var(--color-button-primary-hover);
+}
+
+.to-top:focus-visible {
+  outline: 3px solid var(--color-brand-warm-ivory);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-brand-forest-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .site-footer__cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .site-footer__wordmark {
+    margin-top: var(--space-9);
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-footer__inner {
+    padding-inline: var(--container-padding-tablet);
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer__inner {
+    padding: var(--space-8) var(--container-padding-mobile) var(--space-6);
+  }
+
+  /* stack: Say Hello, then Website, then Follow */
+  .site-footer__cols {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .site-footer__col--contact {
+    order: -1;
+  }
+
+  .site-footer__col--follow {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .site-footer__links {
+    gap: var(--space-2);
+  }
+
+  .site-footer__links a {
+    padding-block: 6px; /* comfortable touch targets */
+  }
+
+  /* wordmark on two lines, each sized to the width by js/footer.js */
+  .site-footer__wordmark {
+    margin-top: var(--space-8);
+    line-height: 0.9;
+  }
+
+  .site-footer__wordmark span {
+    display: block;
+  }
+
+  .site-footer__wordmark span:first-child {
+    margin-right: 0;
+  }
+
+  .site-footer__base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding-right: 0;
+    padding-bottom: 64px; /* room for the back-to-top button */
+  }
+
+  .site-footer__mandala {
+    width: 90vw;
+    right: -45vw;
+    top: 22%;
+    opacity: 0.4;
+  }
+}
+
+
+/* ---------- Music button (My Art page): sits beside "back to top" (js/stotram.js) ---------- */
+
+.sound-toggle {
+  position: fixed;
+  right: calc(clamp(var(--space-4), 2.5vw, var(--space-6)) + 48px + 12px);
+  bottom: clamp(var(--space-4), 2.5vw, var(--space-6));
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-brand-warm-ivory);
+  color: var(--color-neutral-charcoal);
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(46, 46, 43, 0.14),
+    0 10px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+.sound-toggle[hidden] { display: none; }
+
+.sound-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle .spk { fill: currentColor; }
+.sound-toggle .wave { display: none; }
+.sound-toggle[aria-pressed="true"] .wave { display: inline; }
+.sound-toggle[aria-pressed="true"] .mute { display: none; }
+
+.sound-toggle[aria-pressed="true"] {
+  background: var(--color-brand-burnt-orange);
+  color: #fff;
+}
+
+.sound-toggle:focus-visible {
+  outline: 3px solid var(--color-brand-burnt-orange);
+  outline-offset: 3px;
+}
+
+/* fine ivory ring so "back to top" still reads over Burnt Orange sections */
+.to-top { box-shadow: 0 0 0 1.5px rgba(248, 245, 236, 0.85); }
+
+/* music credit under the footer base line */
+.site-footer__credit {
+  position: relative;
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-caption);
+  letter-spacing: 0.02em;
+  color: rgba(248, 245, 236, 0.6);
+}
+
+.site-footer__credit em { font-style: italic; }

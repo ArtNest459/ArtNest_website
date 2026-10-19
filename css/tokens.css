@@ -1,0 +1,180 @@
+/* =========================================
+   ARTNEST TREASURES — DESIGN TOKENS
+   Brand: Veda Kannure
+   Concept: The Art of Connection
+   ========================================= */
+
+:root {
+  /* -----------------------------------------
+     1. BRAND COLORS
+     ----------------------------------------- */
+
+  --color-brand-burnt-orange: #C45A2E;
+  --color-brand-warm-ivory: #F8F5EC;
+  --color-brand-forest-green: #2F5D3A;
+
+  /* Supporting colors */
+  --color-neutral-charcoal: #2E2E2B;
+  --color-neutral-warm-sand: #DCC9B0;
+  --color-neutral-soft-sage: #A9B89E;
+
+  /* Semantic colors */
+  --color-background-primary: var(--color-brand-warm-ivory);
+  --color-background-secondary: var(--color-neutral-warm-sand);
+
+  --color-text-primary: var(--color-neutral-charcoal);
+  --color-text-secondary: var(--color-brand-forest-green);
+  --color-text-accent: var(--color-brand-burnt-orange);
+  --color-text-inverse: var(--color-brand-warm-ivory);
+
+  --color-button-primary: var(--color-brand-burnt-orange);
+  --color-button-primary-hover: #A94725;
+  --color-button-primary-text: #FFFFFF;
+
+  --color-button-secondary: transparent;
+  --color-button-secondary-text: var(--color-neutral-charcoal);
+  --color-button-secondary-border: var(--color-neutral-charcoal);
+
+  --color-border-subtle: #D8D0C3;
+  --color-focus-ring: var(--color-brand-forest-green);
+
+  /* Illustration canvas: Warm Ivory with a whisper of Warm Sand */
+  --color-surface-canvas: #F3EDE0;
+
+  /* Mandala layout wireframe (pencil-on-paper guides) */
+  --color-wireframe: #B8A385;
+  --color-wireframe-soft: #D6C7B0;
+
+
+  /* -----------------------------------------
+     2. TYPOGRAPHY
+     ----------------------------------------- */
+
+  /* Families
+     Display: Instrument Serif (400 + italic only) — headlines, page and
+     section titles, artistic statements, selective italic emphasis.
+     Body: DM Sans — body text, navigation, buttons, labels, captions.
+     Signature: reserved for Veda's handwritten signature only. */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-signature: "Mrs Saint Delafield", "Snell Roundhand", cursive;
+
+  /* Weights (Instrument Serif ships 400 only: display text always uses
+     --font-weight-display so the browser never fakes a bold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-display: 400;
+
+  /* Display scale (responsive) */
+  --font-size-hero: clamp(3rem, min(5.6vw, 9svh), 5.25rem);
+  --font-size-page-title: clamp(2.25rem, 3.8vw, 3.9rem);
+  --font-size-section: clamp(2.6rem, 4.8vw, 4.5rem);
+  --font-size-subheading: clamp(1.35rem, 2.1vw, 1.75rem);
+  --font-size-menu: clamp(2.5rem, min(5vw, 8vh), 4.5rem);
+  --font-size-loader: clamp(2.5rem, 6.4vw, 6.25rem);
+  --font-size-wordmark: 1.125rem;
+
+  /* Kept as aliases for existing references */
+  --font-size-h1: var(--font-size-page-title);
+  --font-size-h2: var(--font-size-section);
+  --font-size-h3: var(--font-size-subheading);
+
+  /* Body / interface scale */
+  --font-size-lead: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-body-small: 0.9375rem;
+  --font-size-small: 0.875rem;
+  --font-size-caption: 0.75rem;
+  --font-size-micro: 0.6875rem;
+  --font-size-navigation: 0.9375rem;
+  --font-size-button: 0.9375rem;
+  --font-size-eyebrow: var(--font-size-caption);
+  --font-size-descriptor: var(--font-size-micro);
+
+  /* Line heights */
+  --line-height-display: 1.02;
+  --line-height-heading: 1.06;
+  --line-height-heading-relaxed: 1.15;
+  --line-height-body: 1.7;
+  --line-height-label: 1.4;
+
+  /* Letter spacing */
+  --letter-spacing-display: -0.012em;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.12em;
+  --letter-spacing-wordmark: 0.14em;
+  --letter-spacing-descriptor: 0.24em;
+
+
+  /* -----------------------------------------
+     3. SPACING
+     Base unit: 8px
+     ----------------------------------------- */
+
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-9: 6rem;      /* 96px */
+  --space-10: 8rem;     /* 128px */
+
+  /* Layout */
+  --container-max-width: 1440px;
+  --container-padding-desktop: 64px;
+  --container-padding-tablet: 32px;
+  --container-padding-mobile: 24px;
+
+  --hero-column-gap: clamp(3rem, 5vw, 5rem);
+  --hero-content-max-width: 660px;
+  --hero-illustration-min-width: 420px;
+
+
+  /* -----------------------------------------
+     4. BUTTONS
+     ----------------------------------------- */
+
+  --button-height: 54px;
+  --button-padding-x: 30px;
+  --button-padding-y: 16px;
+  --button-gap: 16px;
+
+  --button-border-width: 1px;
+  --button-border-radius: 999px;
+
+  --button-font-family: var(--font-body);
+  --button-font-size: var(--font-size-button);
+  --button-font-weight: var(--font-weight-semibold);
+
+  --button-transition: 180ms ease-in-out;
+
+
+  /* -----------------------------------------
+     5. BORDERS AND EFFECTS
+     ----------------------------------------- */
+
+  --border-width-thin: 1px;
+  --border-radius-small: 2px;
+  --border-radius-medium: 4px;
+
+  --shadow-none: none;
+
+  --transition-fast: 180ms ease-in-out;
+  --transition-standard: 240ms ease-in-out;
+
+
+  /* -----------------------------------------
+     6. Z-INDEX
+     ----------------------------------------- */
+
+  --z-index-base: 0;
+  --z-index-header: 10;
+  --z-index-dropdown: 20;
+  --z-index-overlay: 30;
+}

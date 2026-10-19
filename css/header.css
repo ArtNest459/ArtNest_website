@@ -1,0 +1,869 @@
+/* =========================================
+   ARTNEST TREASURES — HEADER, MENU & SCROLL CUE
+   Fixed top bar: brand · USA local time · WhatsApp · menu.
+   The menu button (a small dot mandala) opens a full-page
+   Burnt Orange menu with a faint mandala illustration.
+   ========================================= */
+
+
+/* ---------- Top bar ---------- */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background-color: var(--color-background-primary);
+  /* fine hairline under the bar */
+  border-bottom: var(--border-width-thin) solid rgba(46, 46, 43, 0.08);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+/* The floating glass bar and the open menu carry no hairline */
+html.is-scrolled .site-header,
+html.menu-open .site-header {
+  border-bottom-color: transparent;
+}
+
+/* ---------- Floating glass bar once the page is scrolled ---------- */
+
+.site-header__inner {
+  border: var(--border-width-thin) solid transparent;
+  border-radius: 999px;
+  transition:
+    max-width 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 400ms ease,
+    border-color 400ms ease,
+    backdrop-filter 400ms ease;
+}
+
+html.is-scrolled .site-header {
+  background-color: transparent;
+}
+
+html.is-scrolled .site-header__inner {
+  max-width: min(1240px, calc(100% - 2 * var(--space-5)));
+  margin-top: var(--space-3);
+  padding: 8px 8px 8px var(--space-5);
+  background-color: rgba(248, 245, 236, 0.62);
+  border-color: rgba(46, 46, 43, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* ---------- Burnt Orange bar over the Portfolio section ----------
+   (html.nav-portfolio is set by js/portfolio.js while the section is
+   under the bar; brand colour tokens only) */
+
+.site-header__inner,
+.site-header .brand__mark,
+.site-header :is(.brand__dot--orange, .brand__dot--green),
+.header-clock,
+.header-clock__place,
+.header-whatsapp,
+.menu-toggle,
+.menu-toggle__circle {
+  transition:
+    background-color 400ms ease,
+    border-color 400ms ease,
+    color 400ms ease,
+    fill 400ms ease,
+    max-width 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.nav-portfolio .site-header__inner {
+  background-color: var(--color-brand-burnt-orange);
+  border-color: var(--color-brand-burnt-orange);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.nav-portfolio .site-header :is(.brand__mark, .brand__dot--orange, .brand__dot--green) {
+  fill: var(--color-brand-warm-ivory);
+}
+
+html.nav-portfolio .site-header .brand__tool-ring {
+  stroke: var(--color-brand-warm-ivory);
+}
+
+html.nav-portfolio :is(.header-clock, .header-clock__place, .brand__name, .brand__descriptor, .menu-toggle) {
+  color: var(--color-brand-warm-ivory);
+}
+
+html.nav-portfolio .header-clock__place::after {
+  color: var(--color-brand-warm-ivory);
+}
+
+html.nav-portfolio :is(.header-whatsapp, .menu-toggle__circle) {
+  color: var(--color-brand-warm-ivory);
+  border-color: var(--color-brand-warm-ivory);
+}
+
+html.nav-portfolio .header-whatsapp:hover,
+html.nav-portfolio .menu-toggle:hover .menu-toggle__circle {
+  color: var(--color-brand-burnt-orange);
+  background-color: var(--color-brand-warm-ivory);
+  border-color: var(--color-brand-warm-ivory);
+}
+
+html.nav-portfolio :is(.header-whatsapp, .menu-toggle__circle):focus-visible,
+html.nav-portfolio .menu-toggle:focus-visible .menu-toggle__circle {
+  outline-color: var(--color-brand-warm-ivory);
+}
+
+/* the open menu is already Burnt Orange: keep its own look */
+html.menu-open.nav-portfolio .site-header__inner {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Brand name folds away, leaving the logo mark */
+.brand__text {
+  max-width: 320px;
+  max-height: 64px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+
+.brand {
+  transition: gap 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* In the compact bar the mark is set at a whole-pixel size so the
+   small dots and the tool's ring render crisply */
+html.is-scrolled .brand__mark {
+  width: 182px;
+}
+
+html.is-scrolled .brand {
+  gap: 0;
+}
+
+html.is-scrolled .brand__text {
+  max-width: 0;
+  max-height: 0;
+  opacity: 0;
+}
+
+/* The menu covers the page: drop the glass so the bar sits on orange */
+html.menu-open .site-header__inner {
+  background-color: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--space-4), 2vw, var(--space-6));
+}
+
+/* Location + live time */
+.header-clock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  line-height: 1;
+
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: rgba(46, 46, 43, 0.72);
+  white-space: nowrap;
+}
+
+.header-clock__place {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-forest-green);
+}
+
+.header-clock__place::after {
+  content: "·";
+  margin-left: var(--space-2);
+  color: var(--color-brand-burnt-orange);
+}
+
+.header-clock__time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared circle control */
+.header-whatsapp,
+.menu-toggle__circle {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--border-width-thin) solid var(--color-neutral-charcoal);
+  border-radius: 50%;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+/* WhatsApp: circle on smaller screens, pill with label on desktop */
+.header-whatsapp {
+  gap: var(--space-2);
+  color: var(--color-neutral-charcoal);
+  text-decoration: none;
+}
+
+.header-whatsapp__icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.header-whatsapp__label {
+  display: none;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (min-width: 1100px) {
+  .header-whatsapp {
+    display: inline-flex;
+    width: auto;
+    padding-inline: 18px;
+    border-radius: 999px;
+  }
+
+  .header-whatsapp__label {
+    display: inline;
+  }
+}
+
+.header-whatsapp:hover {
+  color: var(--color-brand-warm-ivory);
+  background-color: var(--color-brand-forest-green);
+  border-color: var(--color-brand-forest-green);
+}
+
+/* Menu button */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-charcoal);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menu-toggle__label {
+  min-width: 3.2em;
+  text-align: right;
+}
+
+.menu-toggle__icon {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+/* Ring of dots — each dot carries its ring (--x/--y) and
+   cross (--xo/--yo) positions, set by js/header.js */
+.menu-toggle__icon .dot {
+  transform: translate(var(--x), var(--y));
+  transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.menu-toggle__icon .ring {
+  transform-origin: 0 0;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.menu-toggle__icon .hub {
+  transform-origin: 0 0;
+  transition: transform 300ms ease;
+}
+
+.menu-toggle:hover .menu-toggle__circle {
+  color: var(--color-brand-warm-ivory);
+  background-color: var(--color-brand-burnt-orange);
+  border-color: var(--color-brand-burnt-orange);
+}
+
+.menu-toggle:hover .ring {
+  transform: rotate(45deg);
+}
+
+.header-whatsapp:focus-visible,
+.menu-toggle:focus-visible .menu-toggle__circle {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.menu-toggle:focus-visible {
+  outline: none;
+}
+
+
+/* ---------- Header while the menu is open ---------- */
+
+html.menu-open .site-header {
+  background-color: transparent;
+}
+
+html.menu-open :is(.brand__name, .brand__descriptor, .menu-toggle) {
+  color: var(--color-brand-warm-ivory);
+}
+
+html.menu-open .brand__mark,
+html.menu-open .brand__dot--orange {
+  fill: var(--color-brand-warm-ivory);
+}
+
+html.menu-open .brand__tool-ring {
+  stroke: var(--color-brand-warm-ivory);
+}
+
+html.menu-open .menu-toggle__circle {
+  color: var(--color-brand-warm-ivory);
+  border-color: rgba(248, 245, 236, 0.7);
+}
+
+html.menu-open .menu-toggle:hover .menu-toggle__circle {
+  color: var(--color-brand-burnt-orange);
+  background-color: var(--color-brand-warm-ivory);
+  border-color: var(--color-brand-warm-ivory);
+}
+
+html.menu-open .menu-toggle__icon .dot {
+  transform: translate(var(--xo), var(--yo));
+}
+
+html.menu-open .menu-toggle__icon .ring,
+html.menu-open .menu-toggle:hover .ring {
+  transform: none;
+}
+
+html.menu-open .menu-toggle__icon .hub {
+  transform: scale(0);
+}
+
+html.menu-open body {
+  overflow: hidden;
+}
+
+/* While the menu is open the top bar keeps only the logo and Close */
+.header-clock,
+.header-whatsapp {
+  transition:
+    opacity 250ms ease,
+    visibility 0s linear 0s,
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+html.menu-open :is(.header-clock, .header-whatsapp) {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 250ms ease,
+    visibility 0s linear 250ms;
+}
+
+
+/* ---------- Full-page menu ---------- */
+
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+
+  background-color: var(--color-brand-burnt-orange);
+  color: var(--color-brand-warm-ivory);
+
+  /* Opens as a circle from the menu button (--mx/--my set by JS) */
+  clip-path: circle(0px at var(--mx, 100%) var(--my, 0%));
+  visibility: hidden;
+  transition:
+    clip-path 650ms cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s linear 650ms;
+}
+
+html.menu-open .site-menu {
+  clip-path: circle(150vmax at var(--mx, 100%) var(--my, 0%));
+  visibility: visible;
+  transition:
+    clip-path 800ms cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s;
+}
+
+.site-menu__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-7);
+
+  height: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding:
+    calc(var(--header-h, 96px) + clamp(var(--space-5), 5vh, var(--space-8)))
+    var(--container-padding-desktop)
+    var(--space-7);
+  overflow-y: auto;
+}
+
+.site-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu__link {
+  display: inline-flex;
+  align-items: flex-start;
+  padding-block: clamp(4px, 1vh, 10px);
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-menu__text {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-display);
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* A dot is pressed beside the link on hover, and marks the current page */
+.site-menu__text::before {
+  content: "";
+  position: absolute;
+  left: -0.42em;
+  top: 50%;
+  width: 0.16em;
+  height: 0.16em;
+  margin-top: -0.08em;
+  border-radius: 50%;
+  background-color: currentColor;
+  transform: scale(0);
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.site-menu__link:hover .site-menu__text,
+.site-menu__link:focus-visible .site-menu__text {
+  font-style: italic;
+  transform: translateX(0.5em);
+}
+
+.site-menu__link:hover .site-menu__text::before,
+.site-menu__link:focus-visible .site-menu__text::before,
+.site-menu__link[aria-current="page"] .site-menu__text::before {
+  transform: scale(1);
+}
+
+.site-menu__link:focus-visible {
+  outline: 2px solid var(--color-brand-warm-ivory);
+  outline-offset: 6px;
+}
+
+/* Staggered entrance */
+.site-menu__list li,
+.site-menu__meta {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+html.menu-open .site-menu__list li,
+html.menu-open .site-menu__meta {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms ease,
+    transform 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.menu-open .site-menu__list li:nth-child(1) { transition-delay: 300ms; }
+html.menu-open .site-menu__list li:nth-child(2) { transition-delay: 370ms; }
+html.menu-open .site-menu__list li:nth-child(3) { transition-delay: 440ms; }
+html.menu-open .site-menu__list li:nth-child(4) { transition-delay: 510ms; }
+html.menu-open .site-menu__meta { transition-delay: 600ms; }
+
+.site-menu__meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-6);
+  max-width: 62rem;
+  padding-top: var(--space-5);
+  border-top: var(--border-width-thin) solid rgba(248, 245, 236, 0.35);
+}
+
+.site-menu__group {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.site-menu__label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.site-menu__lead {
+  max-width: 24rem;
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-small);
+  line-height: 1.55;
+  color: rgba(248, 245, 236, 0.9);
+}
+
+.site-menu__meta a {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--transition-standard);
+}
+
+.site-menu__meta a:hover,
+.site-menu__meta a:focus-visible {
+  background-size: 100% 1px;
+}
+
+.site-menu__meta a:focus-visible {
+  outline: 2px solid var(--color-brand-warm-ivory);
+  outline-offset: 3px;
+}
+
+/* Instagram QR in the Follow group: a small white tile and a caption */
+.site-menu__meta a.menu-qr {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  background: none;
+}
+
+.menu-qr img {
+  display: block;
+  width: 68px;
+  height: 68px;
+  padding: 7px; /* white quiet zone so it scans */
+  box-sizing: content-box;
+  border-radius: 10px;
+  background: #FFFFFF;
+  transition: transform var(--transition-standard);
+}
+
+.menu-qr:hover img { transform: translateY(-2px); }
+
+.menu-qr span {
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: rgba(248, 245, 236, 0.7);
+}
+
+.site-menu__time {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Faint mandala illustration: large, centred vertically, with its
+   centre on the right edge so the left half shows */
+.site-menu__art {
+  --art-size: min(120vh, 84vw);
+  position: absolute;
+  top: 50%;
+  right: calc(var(--art-size) / -2);
+  width: var(--art-size);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(-50%) rotate(-20deg) scale(0.92);
+  transition:
+    opacity 400ms ease,
+    transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+html.menu-open .site-menu__art {
+  opacity: 0.2;
+  transform: translateY(-50%) rotate(0deg) scale(1);
+  transition-delay: 200ms;
+}
+
+.site-menu__art :is(circle.ring-line) {
+  fill: none;
+  stroke: var(--color-brand-warm-ivory);
+  stroke-width: 1.5;
+}
+
+.site-menu__art circle:not(.ring-line) {
+  fill: var(--color-brand-warm-ivory);
+}
+
+
+/* ---------- Scroll-down cue ---------- */
+
+:root {
+  --cue-size: 72px;                               /* was 84px */
+  --cue-bottom: clamp(var(--space-5), 5vh, var(--space-8));
+}
+
+/* Anchor links glide to their section */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: var(--cue-bottom);
+  display: grid;
+  place-items: center;
+  width: var(--cue-size);
+  height: var(--cue-size);
+  margin-left: calc(var(--cue-size) / -2);
+
+  color: var(--color-neutral-charcoal);
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity var(--transition-standard), color var(--transition-standard);
+}
+
+/* A fine hairline continues from the cue down to the next section */
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  width: 1px;
+  height: calc(var(--cue-bottom) - 6px);
+  background: linear-gradient(var(--color-wireframe), transparent);
+}
+
+.scroll-cue__ring {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: cue-spin 16s linear infinite;
+}
+
+.scroll-cue__ring text {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  fill: currentColor;
+}
+
+/* Three dots fall one after another, the last in Burnt Orange */
+.scroll-cue__dots {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+
+.scroll-cue__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-brand-forest-green);
+  animation: cue-drop 1.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.scroll-cue__dots i:nth-child(2) { animation-delay: 0.18s; }
+
+.scroll-cue__dots i:nth-child(3) {
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-brand-burnt-orange);
+  animation-delay: 0.36s;
+}
+
+.scroll-cue:hover {
+  color: var(--color-brand-burnt-orange);
+  opacity: 1;
+}
+
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+@keyframes cue-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cue-drop {
+  0%       { opacity: 0; transform: translateY(-8px) scale(0.4); }
+  30%, 60% { opacity: 1; transform: translateY(0) scale(1); }
+  100%     { opacity: 0; transform: translateY(10px) scale(0.6); }
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-height: 800px) {
+  :root {
+    --cue-size: 62px;
+    --cue-bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-menu__inner {
+    padding-inline: var(--container-padding-tablet);
+  }
+}
+
+@media (max-width: 768px) {
+  .site-menu__meta {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .site-menu__group--hello {
+    grid-column: 1 / -1;
+  }
+
+  .site-menu__time {
+    align-self: end;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .site-menu__inner {
+    padding-inline: var(--container-padding-mobile);
+  }
+
+  .site-menu__art {
+    --art-size: 130vw;
+    top: 58%;
+  }
+
+  html.menu-open .site-menu__art {
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-clock,
+  .menu-toggle__label {
+    display: none;
+  }
+
+  .header-whatsapp,
+  .menu-toggle__circle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  html.is-scrolled .site-header__inner {
+    max-width: calc(100% - 2 * var(--space-3));
+    margin-top: var(--space-2);
+    padding: 6px 6px 6px var(--space-4);
+  }
+}
+
+/* Small phones: compact symbol-only logo. The brand name stays in the
+   link for screen readers, just visually hidden. */
+@media (max-width: 480px) {
+  .brand {
+    gap: 0;
+  }
+
+  .brand__mark {
+    width: 148px;
+  }
+
+  .brand__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__inner,
+  .brand,
+  .brand__text {
+    transition: none;
+  }
+
+  .site-menu,
+  html.menu-open .site-menu {
+    transition: visibility 0s;
+  }
+
+  .site-menu__list li,
+  .site-menu__meta,
+  .site-menu__art,
+  .menu-toggle__icon :is(.dot, .ring, .hub) {
+    transition: none !important;
+  }
+
+  .scroll-cue__ring,
+  .scroll-cue__dots i {
+    animation: none;
+  }
+
+  .scroll-cue__dots i {
+    opacity: 1;
+  }
+}

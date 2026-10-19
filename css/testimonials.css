@@ -1,0 +1,351 @@
+/* =========================================
+   ARTNEST TREASURES — KIND WORDS (testimonials, homepage)
+   Warm Ivory band. Heading, counter and arrows on the left; one large
+   editorial quote at a time on the right: a short pull quote in the
+   display serif, the full note beneath, and who said it. The slides sit
+   in a track that slides (no scrolling), swipeable on touch, and any number
+   of testimonials can be added.
+   ========================================= */
+
+.kind-words {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(var(--space-9), 14vh, 168px) 0;
+  background: var(--color-brand-warm-ivory);
+  color: var(--color-neutral-charcoal);
+}
+
+/* a quiet dotted ring behind the quotes, a nod to the dot work */
+.kind-words::before {
+  content: "";
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  right: -200px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'><g fill='none' stroke='%23C45A2E' stroke-linecap='round'><circle r='96' stroke-width='2' stroke-dasharray='0 7'/><circle r='80' stroke-width='1.6' stroke-dasharray='0 6'/><circle r='64' stroke-width='2.4' stroke-dasharray='0 8'/><circle r='48' stroke-width='1.4' stroke-dasharray='0 5'/><circle r='32' stroke-width='2' stroke-dasharray='0 6'/></g></svg>") center / contain no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.kw-wrap {
+  position: relative;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-desktop);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: clamp(var(--space-7), 6vw, var(--space-10));
+  align-items: center;
+}
+
+/* ---------- Left: heading and controls ---------- */
+
+.kw-head { align-self: center; }
+
+.kw-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-brand-forest-green);
+}
+
+.kw-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand-burnt-orange);
+}
+
+.kw-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3.8vw, 3.75rem);
+  font-weight: var(--font-weight-display);
+  line-height: 1.02;
+  letter-spacing: var(--letter-spacing-display);
+  color: var(--color-neutral-charcoal);
+}
+
+.kw-title em {
+  font-style: italic;
+  color: var(--color-brand-burnt-orange);
+}
+
+.kw-sub {
+  max-width: 22rem;
+  margin: var(--space-5) 0 0;
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+  color: rgba(46, 46, 43, 0.72);
+}
+
+.kw-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+
+.kw-arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(46, 46, 43, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-neutral-charcoal);
+  cursor: pointer;
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
+}
+
+.kw-arrow svg {
+  width: 16px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kw-arrow:hover:not(:disabled) {
+  background: var(--color-brand-forest-green);
+  border-color: var(--color-brand-forest-green);
+  color: var(--color-brand-warm-ivory);
+}
+
+.kw-arrow:disabled { opacity: 0.3; cursor: default; }
+
+.kw-arrow:focus-visible {
+  outline: 3px solid var(--color-brand-burnt-orange);
+  outline-offset: 3px;
+}
+
+.kw-count {
+  margin: 0;
+  min-width: 4.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-neutral-charcoal);
+}
+
+.kw-count__sep { color: rgba(46, 46, 43, 0.35); }
+.kw-count [data-kw-total] { color: rgba(46, 46, 43, 0.45); }
+
+/* ---------- Right: the quotes ---------- */
+
+.kw-stage { min-width: 0; }
+
+/* the stage clips; the track slides with a transform (no scrolling) */
+.kw-stage { overflow: hidden; touch-action: pan-y; }
+
+.kw-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* inner padding keeps the dotted monogram ring and hanging quote mark
+   inside each slide, so nothing of the next slide peeks in */
+.kw-slide {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-6) var(--space-4) var(--space-4);
+}
+
+.kw-card {
+  margin: 0;
+  transition: opacity 600ms ease;
+}
+
+.kw-slide:not(.is-current) .kw-card { opacity: 0.25; }
+
+.kw-context {
+  display: inline-block;
+  margin: 0 0 var(--space-6);
+  padding: 6px 14px;
+  border: 1px solid rgba(196, 90, 46, 0.45);
+  border-radius: 999px;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  color: var(--color-brand-burnt-orange);
+}
+
+.kw-quote { margin: 0; }
+
+/* the large pull quote */
+.kw-pull {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+  font-weight: var(--font-weight-display);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--color-brand-forest-green);
+  text-wrap: balance;
+}
+
+/* the full note, quieter, with a thin sage rule */
+.kw-full {
+  max-width: 44rem;
+  margin-top: var(--space-6);
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--color-neutral-soft-sage);
+}
+
+.kw-full p {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-body-small);
+  line-height: 1.8;
+  color: rgba(46, 46, 43, 0.78);
+}
+
+.kw-full p:last-child { margin-bottom: 0; }
+
+.kw-by {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+
+/* monogram inside a ring of dots */
+.kw-mono {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-brand-forest-green);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--color-brand-warm-ivory);
+}
+
+.kw-mono::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px dotted var(--color-brand-burnt-orange);
+}
+
+.kw-who { display: grid; gap: 2px; }
+
+.kw-who strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: var(--font-weight-display);
+  color: var(--color-neutral-charcoal);
+}
+
+.kw-who span {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: rgba(46, 46, 43, 0.55);
+}
+
+.kw-more {
+  display: none;
+  margin-top: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-burnt-orange);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) { .kw-more { display: inline-block; } }
+
+/* ---------- Dots (built by js/testimonials.js) ---------- */
+
+.kw-dots {
+  grid-column: 2;
+  display: flex;
+  padding-left: var(--space-4); /* line up with the slide content */
+  gap: 10px;
+  margin-top: var(--space-7);
+}
+
+.kw-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(46, 46, 43, 0.18);
+  cursor: pointer;
+  transition: background-color 300ms ease, transform 300ms ease;
+}
+
+.kw-dot[aria-selected="true"] {
+  background: var(--color-brand-burnt-orange);
+  transform: scale(1.3);
+}
+
+.kw-dot:focus-visible {
+  outline: 2px solid var(--color-brand-burnt-orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .kw-wrap {
+    grid-template-columns: 1fr;
+    padding-inline: var(--container-padding-tablet);
+  }
+  .kw-head { position: static; margin-bottom: var(--space-8); }
+  .kw-dots { grid-column: 1; }
+}
+
+@media (max-width: 768px) {
+  .kind-words { padding: var(--space-9) 0; }
+  .kind-words::before { width: 380px; height: 380px; right: -170px; top: 120px; transform: none; }
+  .kw-wrap { padding-inline: var(--container-padding-mobile); }
+  .kw-head { margin-bottom: var(--space-7); }
+  .kw-controls { margin-top: var(--space-6); }
+  .kw-arrow { width: 46px; height: 46px; }
+  .kw-full { padding-left: var(--space-4); }
+  .kw-context { margin-bottom: var(--space-5); }
+  .kw-slide { padding: var(--space-3) var(--space-3) var(--space-4); }
+  .kw-dots { padding-left: var(--space-3); }
+
+  /* long notes fold to a few lines on phones */
+  .kw-full:not(.is-open) p:not(:first-child) { display: none; }
+  .kw-full:not(.is-open) p:first-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-track { transition: none; }
+  .kw-card { transition: none; }
+}

@@ -1,0 +1,513 @@
+/* =========================================
+   ARTNEST TREASURES — ABOUT STATEMENT
+   One full screen: large uppercase statement in bold sans,
+   with italic serif emphasis; a hand-drawn circle around
+   "beauty", a rotating badge and Veda's signature.
+   Words, circle and signature reveal on scroll (js/reveal.js).
+   ========================================= */
+
+.about {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-background-primary);
+  color: var(--color-neutral-charcoal);
+}
+
+.about__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-6), 6vh, var(--space-8));
+
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding:
+    calc(var(--header-h, 96px) + clamp(var(--space-4), 4vh, var(--space-7)))
+    var(--container-padding-desktop)
+    clamp(var(--space-6), 6vh, var(--space-8));
+}
+
+
+/* ---------- Top line ---------- */
+
+.about__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.about__meta p,
+.about__label {
+  margin: 0;
+  font: inherit;
+}
+
+.about__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-brand-forest-green);
+  font-weight: var(--font-weight-semibold);
+}
+
+.about__label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-brand-burnt-orange);
+}
+
+
+/* ---------- Statement ---------- */
+
+.about__statement {
+  margin: auto 0;
+
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, min(3.1vw, 5.2vh), 3.25rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--color-neutral-charcoal);
+  text-wrap: pretty;
+}
+
+/* A word and its trailing punctuation stay on one line */
+.about__statement .nowrap {
+  white-space: nowrap;
+}
+
+/* Italic serif emphasis */
+.about__statement em {
+  font-family: var(--font-display);
+  font-size: 1.14em;
+  font-style: italic;
+  font-weight: var(--font-weight-display);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Hand-drawn circle around "beauty" */
+.about__circled {
+  position: relative;
+  display: inline-block;
+  margin-inline: 0.22em; /* room for the drawn circle */
+}
+
+.about__circle {
+  position: absolute;
+  top: -0.12em;
+  bottom: -0.2em;
+  left: -0.38em;
+  right: -0.32em;
+  width: calc(100% + 0.7em);
+  height: calc(100% + 0.32em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.about__circle path {
+  fill: none;
+  stroke: var(--color-brand-burnt-orange);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* Inline artworks beside "dot mandalas" and "pen & ink": a rounded
+   window onto a detail of each piece that opens into the full work on
+   hover. The image is laid out at full card size and clipped down to
+   the window, so the reveal never moves the surrounding words.
+   --ratio (height ÷ width) is set per image in the HTML. */
+.about__thumb {
+  --card-w: 5.4em;
+  --card-h: calc(var(--card-w) * var(--ratio, 1));
+  /* Window = DM Sans cap height, sitting on the baseline like a capital */
+  --win-w: 1.56em;
+  --win-h: 0.7em;
+
+  position: relative;
+  display: inline-block;
+  width: var(--win-w);
+  height: var(--win-h);
+  margin-inline: 0.08em;
+  vertical-align: baseline;
+}
+
+.about__thumb img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  max-width: none;
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+  object-fit: cover;
+  background-color: #fff;
+
+  clip-path: inset(
+    calc((var(--card-h) - var(--win-h)) / 2)
+    calc((var(--card-w) - var(--win-w)) / 2)
+    round calc(var(--win-h) / 2)
+  );
+  transform: scale(1);
+  transition:
+    clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: zoom-in;
+}
+
+.about__thumb:hover {
+  z-index: 5;
+}
+
+.about__thumb:hover img {
+  clip-path: inset(0);
+  transform: scale(1.04);
+}
+
+/* ---------- Traditional frames, revealed on hover ----------
+   Built from three rings around the opened artwork:
+   outer moulding · carved bead band · fine liner.
+   Mandala: gilded gold with a dark beaded inlay (Indian traditional).
+   Pen & ink: carved dark walnut with a gold bead band. */
+.about__frame {
+  --t: 0.4em; /* frame width */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--card-w) * 1.04 + 2 * var(--t));
+  height: calc(var(--card-h) * 1.04 + 2 * var(--t));
+  margin: calc((var(--card-h) * 1.04 + 2 * var(--t)) / -2) 0 0 calc((var(--card-w) * 1.04 + 2 * var(--t)) / -2);
+  border-radius: 0.04em;
+  box-shadow:
+    0 0.06em 0.1em rgba(0, 0, 0, 0.25),
+    0 0.35em 0.7em -0.1em rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 450ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.about__thumb:hover .about__frame {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 120ms;
+}
+
+/* a ring = a box masked down to its padding band */
+.about__frame .ring {
+  position: absolute;
+  inset: var(--in, 0);
+  padding: var(--w);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.about__frame .ring--outer { --in: 0; --w: var(--t); }
+.about__frame .ring--beads { --in: calc(var(--t) * 0.34); --w: calc(var(--t) * 0.3); }
+.about__frame .ring--liner { --in: calc(var(--t) - 0.07em); --w: 0.07em; }
+
+/* Cursor tilt: the opened artwork and its frame turn gently toward the
+   pointer, in place (like the hero mandala). --tilt-x / --tilt-y
+   (-1…1) are set by js/reveal.js. */
+/* The whole thumb (artwork + frame) turns as one piece. Selectors are
+   specific enough to win over the statement's word-reveal rules. */
+.about .about__statement .about__thumb:hover,
+.about.is-inview .about__statement .about__thumb.w:hover {
+  transform:
+    perspective(900px)
+    rotateX(calc(var(--tilt-y, 0) * -7deg))
+    rotateY(calc(var(--tilt-x, 0) * 7deg));
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+}
+
+.about .about__statement .about__thumb.is-tilting:hover,
+.about.is-inview .about__statement .about__thumb.w.is-tilting:hover {
+  transition: transform 180ms ease-out;
+}
+
+/* ---------- Mats behind each framed artwork ---------- */
+
+/* Mandala: the cut-out plate rests on a plain Forest Green mat */
+.about__thumb--mandala img {
+  object-fit: contain;
+  background: var(--color-brand-forest-green);
+}
+
+/* Pen & ink: the black-and-white drawing sits on a Burnt Orange
+   linen mat, with a fine ivory slip around the paper */
+.about__thumb--ink img {
+  box-sizing: border-box;
+  padding: 0.3em;
+  object-fit: contain;
+  background:
+    linear-gradient(var(--color-brand-warm-ivory), var(--color-brand-warm-ivory)) center / calc(100% - 0.6em + 0.06em) calc(100% - 0.6em + 0.06em) no-repeat,
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 80% 80% at 40% 35%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.18)),
+    var(--color-brand-burnt-orange);
+  box-shadow: inset 0 0 0.08em rgba(0, 0, 0, 0.35);
+}
+
+/* Mandala — gilded */
+.about__thumb--mandala .ring--outer {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 246, 210, 0.22) 0 0.02em, transparent 0.02em 0.07em),
+    linear-gradient(135deg, #F5DE96 0%, #C99A3A 30%, #8A651E 55%, #E2C06A 78%, #9C7426 100%);
+  box-shadow: inset 0 0 0 0.02em rgba(80, 55, 15, 0.6);
+}
+
+.about__thumb--mandala .ring--beads {
+  background:
+    radial-gradient(circle, #FFF2C0 0 22%, #D9B252 38%, #8E6A21 52%, transparent 56%) 0 0 / calc(var(--t) * 0.3) calc(var(--t) * 0.3),
+    #3A2410;
+}
+
+.about__thumb--mandala .ring--liner {
+  background: linear-gradient(135deg, #FBEAB0, #B38732);
+}
+
+/* Pen & ink — carved walnut with gold beads */
+.about__thumb--ink .ring--outer {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 0.015em, transparent 0.015em 0.05em),
+    linear-gradient(135deg, #5A3B26 0%, #2E1C12 35%, #1B110B 60%, #4A3020 100%);
+  box-shadow: inset 0 0 0 0.02em rgba(0, 0, 0, 0.6);
+}
+
+.about__thumb--ink .ring--beads {
+  background:
+    radial-gradient(circle, #F6DE96 0 20%, #B98D33 40%, transparent 52%) 0 0 / calc(var(--t) * 0.3) calc(var(--t) * 0.3),
+    #140C07;
+}
+
+.about__thumb--ink .ring--liner {
+  background: linear-gradient(135deg, #F3D98A, #9C7426);
+}
+
+/* ---------- Foot: badge + signature ---------- */
+
+.about__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+
+.about__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(96px, 9vw, 128px);
+  aspect-ratio: 1 / 1;
+}
+
+.about__badge > svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.about__badge-ring {
+  animation: about-spin 28s linear infinite;
+}
+
+.about__badge-ring text {
+  font-family: var(--font-body);
+  font-size: 8.6px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.12em;
+  fill: var(--color-neutral-charcoal);
+}
+
+.about__badge-mark {
+  width: 46% !important;
+  height: 46% !important;
+}
+
+.about__sign {
+  text-align: right;
+}
+
+.about__signature {
+  margin: 0;
+  padding-inline: 0.15em;
+
+  font-family: var(--font-signature);
+  font-size: clamp(3.5rem, min(7vw, 11vh), 6.5rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-neutral-charcoal);
+}
+
+.about__sign-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.about__sign-caption::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+@keyframes about-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ---------- Scroll reveal (only once JS has prepared it) ---------- */
+
+.about.is-ready .about__statement .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition:
+    opacity 600ms ease,
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 22ms);
+}
+
+.about.is-inview .about__statement .w {
+  opacity: 1;
+  transform: none;
+}
+
+.about.is-ready .about__circle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1200ms cubic-bezier(0.65, 0, 0.35, 1) 1700ms;
+}
+
+.about.is-inview .about__circle path {
+  stroke-dashoffset: 0;
+}
+
+/* The signature writes itself in from left to right */
+.about.is-ready .about__signature {
+  clip-path: inset(-30% 100% -30% 0);
+  transition: clip-path 1800ms cubic-bezier(0.65, 0, 0.35, 1) 2100ms;
+}
+
+.about.is-inview .about__signature {
+  clip-path: inset(-30% -10% -30% 0);
+}
+
+.about.is-ready :is(.about__meta, .about__badge, .about__sign-caption) {
+  opacity: 0;
+  transition: opacity 900ms ease 300ms;
+}
+
+.about.is-inview :is(.about__meta, .about__badge, .about__sign-caption) {
+  opacity: 1;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .about__inner {
+    padding-inline: var(--container-padding-tablet);
+  }
+}
+
+@media (max-width: 768px) {
+  .about__inner {
+    padding-inline: var(--container-padding-mobile);
+  }
+
+  .about__statement {
+    font-size: clamp(1.375rem, 6.2vw, 2rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .about__statement em {
+    font-size: 1.1em;
+  }
+
+  .about__thumb {
+    margin-inline: 0.12em;
+  }
+
+  .about__meta p {
+    display: none;
+  }
+
+  .about__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+
+  .about__sign {
+    order: -1;
+    text-align: left;
+  }
+
+  .about__badge {
+    width: 76px;
+  }
+
+  .about__signature {
+    padding-inline: 0;
+    font-size: clamp(3rem, 15vw, 4rem);
+  }
+
+  .about__sign-caption {
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .about__sign-caption::before {
+    width: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__badge-ring {
+    animation: none;
+  }
+
+  .about__thumb img,
+  .about__frame,
+  .about.is-ready .about__statement .w,
+  .about.is-ready .about__circle path,
+  .about.is-ready .about__signature,
+  .about.is-ready :is(.about__meta, .about__badge, .about__sign-caption) {
+    transition: none;
+  }
+}

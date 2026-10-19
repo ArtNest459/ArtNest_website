@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtNest Treasures — Veda Kannure</title>
+  <meta name="description" content="ArtNest Treasures is the creative art studio of Veda Kannure — dot mandalas and pen & ink art.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/reels.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/testimonials.css">
+
+  <!-- Show the intro loader only when JavaScript runs; never let it
+       stay up for more than 8s, even if a script fails. -->
+  <script>
+    document.documentElement.classList.add("is-loading");
+    setTimeout(function () {
+      document.documentElement.classList.remove("is-loading");
+    }, 8000);
+  </script>
+  <script src="js/mandala.js" defer></script>
+  <script src="js/buttons.js" defer></script>
+  <script src="js/header.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/reels.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/hero-words.js" defer></script>
+  <script src="js/portfolio.js" defer></script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/testimonials.js" defer></script>
+</head>
+<body>
+  <!-- Intro loader: the dotting tool lays its dots as the page loads,
+       then the last dot opens into a circle that reveals the page. -->
+  <div class="site-loader" aria-hidden="true">
+    <svg class="loader__mark" viewBox="70 245 1880 165" focusable="false">
+      <circle class="loader__dot" cx="110" cy="328" r="35"/>
+      <circle class="loader__dot loader__dot--green" cx="217" cy="328" r="34"/>
+      <circle class="loader__dot loader__dot--draw" cx="351" cy="328" r="69"/>
+      <circle class="loader__dot loader__dot--draw loader__dot--green" cx="488" cy="328" r="35"/>
+      <circle class="loader__dot loader__dot--draw" cx="592" cy="328" r="36"/>
+
+      <g class="loader__tool">
+        <path d="M627 323 C760 318 860 305 914 290 L914 366 C860 351 760 338 627 333 Z"/>
+        <path d="M922 286 L938 282 L938 374 L922 370 Z"/>
+        <path d="M948 278 C1010 260 1045 255 1072 255 C1150 255 1260 313 1365 313 C1450 313 1540 290 1615 281
+                 L1615 375 C1540 366 1450 343 1365 343 C1260 343 1150 401 1072 401 C1045 401 1010 396 948 378 Z"/>
+        <rect x="1623" y="280" width="16" height="96"/>
+        <path d="M1648 281 C1690 283 1720 290 1745 300 L1745 356 C1720 366 1690 373 1648 375 Z"/>
+        <rect x="1750" y="298" width="32" height="60"/>
+        <rect x="1780" y="318" width="12" height="20"/>
+        <circle class="loader__tool-ring" cx="1865" cy="328" r="69"/>
+      </g>
+    </svg>
+
+    <p class="loader__name">ArtNest Treasures</p>
+    <p class="loader__by">By Veda Kannure</p>
+
+    <p class="loader__count">0%</p>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#top">
+          <!-- Logo mark: a dotting tool laying down a line of dots -->
+          <svg class="brand__mark" viewBox="70 245 1880 165" aria-hidden="true" focusable="false">
+            <circle class="brand__dot brand__dot--orange" cx="110" cy="328" r="35"/>
+            <circle class="brand__dot brand__dot--green" cx="217" cy="328" r="34"/>
+            <circle class="brand__dot brand__dot--orange brand__dot--draw brand__dot--3" cx="351" cy="328" r="69"/>
+            <circle class="brand__dot brand__dot--green brand__dot--draw brand__dot--4" cx="488" cy="328" r="35"/>
+            <circle class="brand__dot brand__dot--orange brand__dot--draw brand__dot--5" cx="592" cy="328" r="36"/>
+
+            <g class="brand__tool">
+              <path d="M627 323 C760 318 860 305 914 290 L914 366 C860 351 760 338 627 333 Z"/>
+              <path d="M922 286 L938 282 L938 374 L922 370 Z"/>
+              <path d="M948 278 C1010 260 1045 255 1072 255 C1150 255 1260 313 1365 313 C1450 313 1540 290 1615 281
+                       L1615 375 C1540 366 1450 343 1365 343 C1260 343 1150 401 1072 401 C1045 401 1010 396 948 378 Z"/>
+              <rect x="1623" y="280" width="16" height="96"/>
+              <path d="M1648 281 C1690 283 1720 290 1745 300 L1745 356 C1720 366 1690 373 1648 375 Z"/>
+              <rect x="1750" y="298" width="32" height="60"/>
+              <rect x="1780" y="318" width="12" height="20"/>
+              <circle class="brand__tool-ring" cx="1865" cy="328" r="69"/>
+            </g>
+          </svg>
+
+          <span class="brand__text">
+            <span class="brand__name">ArtNest Treasures</span>
+            <span class="brand__descriptor">By Veda Kannure</span>
+          </span>
+        </a>
+
+        <div class="site-header__actions">
+          <!-- Studio location with live local time (time zone set in js/header.js) -->
+          <p class="header-clock">
+            <span class="header-clock__place">USA</span>
+            <time class="header-clock__time" data-clock>--:--</time>
+          </p>
+
+          <!-- WhatsApp: the number is set once in js/header.js (WHATSAPP_NUMBER) -->
+          <a class="header-whatsapp" href="https://wa.me/18048137356" target="_blank" rel="noopener" data-whatsapp
+             aria-label="Chat with Veda on WhatsApp">
+            <svg class="header-whatsapp__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span class="header-whatsapp__label">WhatsApp</span>
+          </a>
+
+          <!-- Menu: a small dot mandala that folds into a cross when open -->
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+            <span class="menu-toggle__label" data-label-open="Close" data-label-closed="Menu">Menu</span>
+            <span class="menu-toggle__circle">
+              <svg class="menu-toggle__icon" viewBox="-12 -12 24 24" aria-hidden="true" focusable="false"></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-page menu (opened by the menu button) -->
+    <div class="site-menu" id="site-menu">
+      <svg class="site-menu__art" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false"></svg>
+
+      <div class="site-menu__inner">
+        <nav class="site-menu__nav" aria-label="Primary">
+          <ul class="site-menu__list">
+            <li><a class="site-menu__link" href="#top" aria-current="page"><span class="site-menu__text">Home</span></a></li>
+            <li><a class="site-menu__link" href="about.html"><span class="site-menu__text">About</span></a></li>
+            <li><a class="site-menu__link" href="art.html"><span class="site-menu__text">My Art</span></a></li>
+            <li><a class="site-menu__link" href="#contact"><span class="site-menu__text">Contact</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="site-menu__meta">
+          <div class="site-menu__group site-menu__group--hello">
+            <p class="site-menu__label">Say Hello</p>
+            <p class="site-menu__lead">Contact me for custom pieces, collaborations, or to chat about creative ideas.</p>
+            <a href="mailto:artnesttreasures@gmail.com">artnesttreasures@gmail.com</a>
+            <a href="tel:+18048137356">(804) 813 7356</a>
+          </div>
+          <div class="site-menu__group">
+            <p class="site-menu__label">Follow</p>
+            <a href="https://www.instagram.com/artnest_treasures/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://wa.me/18048137356" target="_blank" rel="noopener" data-whatsapp>WhatsApp</a>
+            <a class="menu-qr" href="https://www.instagram.com/artnest_treasures/" target="_blank" rel="noopener" aria-label="Follow @artnest_treasures on Instagram">
+              <img src="images/instagram-qr.png" width="600" height="600" loading="lazy" decoding="async" alt="Instagram QR code for @artnest_treasures">
+              <span>Scan to follow</span>
+            </a>
+          </div>
+          <p class="site-menu__time">USA · <time data-clock>--:--</time></p>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <div class="first-screen" id="top">
+        <!-- Faint line template across the hero; sketches out after the mandala is drawn (js/mandala.js) -->
+        <svg class="hero-burst" viewBox="-1000 -1000 2000 2000" aria-hidden="true" focusable="false"></svg>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__container">
+          <div class="hero__content">
+            <p class="hero__eyebrow">Art · Nature · People · Stories</p>
+
+            <!-- The accent word cycles Creativity → Imagination → Mindfulness →
+                 Inspiration → Stories (js/hero-words.js). Screen readers always
+                 hear the headline as "Where Creativity Finds Its Home." -->
+            <h1 class="hero__title" id="hero-title" data-hero-words>
+              <span class="hero__where">Where</span>
+              <em class="hero__title-accent"><span class="visually-hidden">Creativity</span><span class="hero-words" aria-hidden="true">
+                  <span class="hero-word is-active"><span class="hw-ch" style="--i:0">C</span><span class="hw-ch" style="--i:1">r</span><span class="hw-ch" style="--i:2">e</span><span class="hw-ch" style="--i:3">a</span><span class="hw-ch" style="--i:4">t</span><span class="hw-ch" style="--i:5">i</span><span class="hw-ch" style="--i:6">v</span><span class="hw-ch" style="--i:7">i</span><span class="hw-ch" style="--i:8">t</span><span class="hw-ch" style="--i:9">y</span></span>
+                  <span class="hero-word"><span class="hw-ch" style="--i:0">I</span><span class="hw-ch" style="--i:1">m</span><span class="hw-ch" style="--i:2">a</span><span class="hw-ch" style="--i:3">g</span><span class="hw-ch" style="--i:4">i</span><span class="hw-ch" style="--i:5">n</span><span class="hw-ch" style="--i:6">a</span><span class="hw-ch" style="--i:7">t</span><span class="hw-ch" style="--i:8">i</span><span class="hw-ch" style="--i:9">o</span><span class="hw-ch" style="--i:10">n</span></span>
+                  <span class="hero-word"><span class="hw-ch" style="--i:0">M</span><span class="hw-ch" style="--i:1">i</span><span class="hw-ch" style="--i:2">n</span><span class="hw-ch" style="--i:3">d</span><span class="hw-ch" style="--i:4">f</span><span class="hw-ch" style="--i:5">u</span><span class="hw-ch" style="--i:6">l</span><span class="hw-ch" style="--i:7">n</span><span class="hw-ch" style="--i:8">e</span><span class="hw-ch" style="--i:9">s</span><span class="hw-ch" style="--i:10">s</span></span>
+                  <span class="hero-word"><span class="hw-ch" style="--i:0">I</span><span class="hw-ch" style="--i:1">n</span><span class="hw-ch" style="--i:2">s</span><span class="hw-ch" style="--i:3">p</span><span class="hw-ch" style="--i:4">i</span><span class="hw-ch" style="--i:5">r</span><span class="hw-ch" style="--i:6">a</span><span class="hw-ch" style="--i:7">t</span><span class="hw-ch" style="--i:8">i</span><span class="hw-ch" style="--i:9">o</span><span class="hw-ch" style="--i:10">n</span></span>
+                  <span class="hero-word"><span class="hw-ch" style="--i:0">S</span><span class="hw-ch" style="--i:1">t</span><span class="hw-ch" style="--i:2">o</span><span class="hw-ch" style="--i:3">r</span><span class="hw-ch" style="--i:4">i</span><span class="hw-ch" style="--i:5">e</span><span class="hw-ch" style="--i:6">s</span></span>
+                </span></em><br class="hero__break">
+              <span class="hero__home">Finds Its Home.</span>
+            </h1>
+
+
+            <div class="hero__description">
+              <p>
+                I’m Veda, the artist behind ArtNest Treasures. Inspired by nature,
+                architecture, and the beauty of everyday details, I create intricate
+                dot mandalas and expressive pen-and-ink art.
+              </p>
+              <p>
+                Every creation reflects my journey of curiosity, creativity, and
+                discovery.
+              </p>
+              <p>
+                Explore my collection and discover a piece that speaks to you.
+              </p>
+            </div>
+
+            <div class="hero__actions">
+              <a class="button-primary" href="#my-art" data-decode>Explore the Art Collection</a>
+              <a class="button-secondary" href="about.html" data-decode>Meet Veda</a>
+            </div>
+          </div>
+
+          <!-- Mandala layout template; hover (or tap) fills it with a charcoal plate and sketches the dot mandala.
+               The SVG contents are generated by js/mandala.js. -->
+          <button class="hero__illustration" type="button" data-mandala
+                  aria-pressed="false" aria-label="Draw the dot mandala">
+            <svg class="mandala mandala--template" viewBox="-630 -630 1260 1260" aria-hidden="true" focusable="false"></svg>
+            <svg class="mandala mandala--art" viewBox="-630 -630 1260 1260" aria-hidden="true" focusable="false"></svg>
+            <!-- More artworks: a dot mandala on a leaf and a pen & ink pumpkin.
+                 Once the plate is finished, drag left for the next piece and
+                 right for the previous one (js/mandala.js) -->
+            <svg class="mandala mandala--leaf" viewBox="-630 -630 1260 1260" aria-hidden="true" focusable="false"></svg>
+            <svg class="mandala mandala--pumpkin" viewBox="-630 -630 1260 1260" aria-hidden="true" focusable="false"></svg>
+          </button>
+        </div>
+      </section>
+
+    <!-- Scroll-down cue -->
+    <a class="scroll-cue" href="#about" aria-label="Scroll down">
+      <svg class="scroll-cue__ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="scroll-cue-path" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/>
+        </defs>
+        <text>
+          <textPath href="#scroll-cue-path" textLength="236" lengthAdjust="spacing">SCROLL DOWN · SCROLL DOWN · </textPath>
+        </text>
+      </svg>
+      <span class="scroll-cue__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+      </div>
+
+      <!-- About statement -->
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about__inner">
+          <div class="about__meta">
+            <h2 class="about__label" id="about-title">In Veda’s Words</h2>
+            <p>Dot Mandala · Pen &amp; Ink</p>
+          </div>
+
+          <p class="about__statement" data-reveal-words>
+            Art is a journey of <em>discovery</em>, where patterns reveal <em>harmony</em>,
+            lines tell <em>stories</em>, and the smallest details hold <em>meaning</em>.
+            Through <em>dot mandalas</em>
+            <span class="about__thumb about__thumb--mandala" style="--ratio: 1"><img src="images/dot-mandala-plate-cutout.webp" width="900" height="900" loading="lazy" decoding="async" alt="Dot mandala painting by Veda Kannure: concentric rings of red, blue, green, yellow and white dots on a round board."><span class="about__frame" aria-hidden="true"><i class="ring ring--outer"></i><i class="ring ring--beads"></i><i class="ring ring--liner"></i></span></span>
+            and <em>pen &amp; ink</em>,
+            <span class="about__thumb about__thumb--ink" style="--ratio: 1.266"><img src="images/honeybees-pen-and-ink.jpg" width="1000" height="1266" loading="lazy" decoding="async" alt="Pen and ink drawing by Veda Kannure: two intricately patterned honeybees over a honeycomb of decorated hexagons."><span class="about__frame" aria-hidden="true"><i class="ring ring--outer"></i><i class="ring ring--beads"></i><i class="ring ring--liner"></i></span></span>
+            I explore the connection
+            between creativity, <em>nature</em>, and the world around us. Each piece invites
+            you to pause, look closer, and discover
+            <span class="about__circled"><em>beauty</em><svg class="about__circle" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 56 C10 26 62 8 112 9 C164 10 194 30 192 54 C190 80 140 95 94 93 C46 91 8 78 10 52 C12 35 36 21 64 15"/></svg></span>
+            in the details.
+          </p>
+
+          <div class="about__foot">
+            <!-- Rotating circular badge with a small dot mandala -->
+            <div class="about__badge" aria-hidden="true">
+              <svg class="about__badge-ring" viewBox="0 0 120 120" focusable="false">
+                <defs>
+                  <path id="about-badge-path" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/>
+                </defs>
+                <text>
+                  <textPath href="#about-badge-path" textLength="300" lengthAdjust="spacing">ARTNEST TREASURES · BY VEDA KANNURE · </textPath>
+                </text>
+              </svg>
+              <svg class="about__badge-mark" viewBox="-30 -30 60 60" focusable="false"></svg>
+            </div>
+
+            <div class="about__sign">
+              <p class="about__signature" aria-label="Signed, Veda Kannure">Veda Kannure</p>
+              <p class="about__sign-caption">Artist · ArtNest Treasures</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio: latest work — full-screen coverflow carousel of framed works (js/portfolio.js) -->
+      <!-- Scroll runway: the carousel stays pinned while scrolling steps through the works -->
+      <div class="portfolio-scroll" id="my-art">
+      <section class="portfolio" aria-labelledby="portfolio-title" aria-roledescription="carousel">
+        <!-- The selected artwork fills the section behind the carousel -->
+        <div class="portfolio__backdrop" aria-hidden="true">
+          <div class="portfolio__bg"></div>
+          <div class="portfolio__bg"></div>
+        </div>
+
+        <div class="portfolio__head">
+          <div class="portfolio__intro">
+            <p class="portfolio__eyebrow">Portfolio</p>
+            <h2 class="portfolio__title" id="portfolio-title">Latest <em>Work</em></h2>
+            <p class="portfolio__sub">Original pieces, painted and drawn by hand, one dot and one line at a time. Each one is one of a kind.</p>
+          </div>
+          <div class="portfolio__ctas">
+            <a class="button-secondary button--on-dark" href="art.html" data-decode>Explore more art</a>
+            <a class="button-primary" href="https://wa.me/18048137356" target="_blank" rel="noopener" data-enquire data-decode>Enquire to buy</a>
+          </div>
+        </div>
+
+        <div class="portfolio__stage">
+          <ul class="portfolio__track">
+            <li class="work work--round" data-full="images/portfolio/earth-tones-mandala.png">
+              <article class="work__card">
+                <div class="work__frame">
+                  <picture>
+                    <source srcset="images/portfolio/earth-tones-mandala.webp" type="image/webp">
+                    <img src="images/portfolio/earth-tones-mandala.png" width="1300" height="1300" loading="lazy" decoding="async" alt="A round dot mandala board by Veda Kannure, hanging on a wall: concentric rings of rust, turquoise, green, yellow and white dots.">
+                  </picture>
+                  <span class="work__see" aria-hidden="true">View artwork <svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg></span>
+                </div>
+                <div class="work__body">
+                  <p class="work__cat">Dot Mandala</p>
+                  <h3 class="work__title">Dot Mandala in Earth Tones</h3>
+                  <p class="work__desc">Concentric rings of dots in rust, turquoise, green and gold.</p>
+                </div>
+              </article>
+            </li>
+            <li class="work work--round" data-full="images/portfolio/sri-yantra-lotus-plate.png" data-desc="This dot mandala, with a Sri Yantra at its centre and lotus motifs surrounding it, symbolises balance, vitality and spiritual growth. It invites introspection and alignment, embodying the flow of cosmic energy in perfect harmony.">
+              <article class="work__card">
+                <div class="work__frame">
+                  <picture>
+                    <source srcset="images/portfolio/sri-yantra-lotus-plate.webp" type="image/webp">
+                    <img src="images/portfolio/sri-yantra-lotus-plate.png" width="644" height="644" loading="lazy" decoding="async" alt="Pure Energy, a black plate by Veda Kannure with a Sri Yantra in gold dots at the centre, surrounded by pink dotted lotus flowers and small dot rosettes.">
+                  </picture>
+                  <span class="work__see" aria-hidden="true">View artwork <svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg></span>
+                </div>
+                <div class="work__body">
+                  <p class="work__cat">Dot Mandala</p>
+                  <h3 class="work__title">Pure Energy</h3>
+                  <p class="work__desc">A Sri Yantra at the centre, ringed with dotted lotus motifs.</p>
+                </div>
+              </article>
+            </li>
+            <li class="work work--round" data-full="images/portfolio/evil-eye-peacock-mandala.png" data-desc="“Sapphire Symphony” is a dot mandala with an evil eye at its centre, blending spiritual protection with intricate design. The blue evil eye is the focal point, surrounded by concentric dot patterns in varying blues. Crystal gems and mirrors enhance the piece, reflecting light and adding depth, while the sparkling crystals invite viewers to connect with the artwork’s energy, offering a dynamic and immersive experience.">
+              <article class="work__card">
+                <div class="work__frame">
+                  <picture>
+                    <source srcset="images/portfolio/evil-eye-peacock-mandala.webp" type="image/webp">
+                    <img src="images/portfolio/evil-eye-peacock-mandala.png" width="1142" height="1132" loading="lazy" decoding="async" alt="Sapphire Symphony, a large blue dot mandala by Veda Kannure with an evil-eye centre, rings of peacock-feather petals in blues and turquoise, and gold mirror teardrops.">
+                  </picture>
+                  <span class="work__see" aria-hidden="true">View artwork <svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg></span>
+                </div>
+                <div class="work__body">
+                  <p class="work__cat">Dot Mandala</p>
+                  <h3 class="work__title">Sapphire Symphony</h3>
+                  <p class="work__desc">An evil eye at the centre of concentric blues, crystal gems and mirrors.</p>
+                </div>
+              </article>
+            </li>
+            <li class="work" data-full="images/portfolio/honeybees-pen-and-ink.jpg" data-desc="Where nature’s architecture meets sweet serenity. “Honeycomb Dreams” highlights the delicate artistry of bees and the perfect structure of the honeycomb. With intricate details, the piece symbolises harmony and balance, inviting viewers to appreciate the unseen work of bees and the quiet beauty of nature’s design.">
+              <article class="work__card">
+                <div class="work__frame">
+                  <picture>
+                    <source srcset="images/portfolio/honeybees-pen-and-ink.webp" type="image/webp">
+                    <img src="images/portfolio/honeybees-pen-and-ink.jpg" width="1168" height="1495" loading="lazy" decoding="async" alt="Honeycomb Dreams, pen and ink drawing by Veda Kannure of two intricately patterned honeybees over a honeycomb of decorated hexagons.">
+                  </picture>
+                  <span class="work__see" aria-hidden="true">View artwork <svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg></span>
+                </div>
+                <div class="work__body">
+                  <p class="work__cat">Pen &amp; Ink</p>
+                  <h3 class="work__title">Honeycomb Dreams</h3>
+                  <p class="work__desc">Where nature’s architecture meets sweet serenity.</p>
+                </div>
+              </article>
+            </li>
+            <li class="work work--round" data-full="images/portfolio/blue-mandala-tealight.png" data-desc="Where elegance and energy shine through every dot.">
+              <article class="work__card">
+                <div class="work__frame">
+                  <picture>
+                    <source srcset="images/portfolio/blue-mandala-tealight.webp" type="image/webp">
+                    <img src="images/portfolio/blue-mandala-tealight.png" width="606" height="606" loading="lazy" decoding="async" alt="Royal Radiance, a round blue dot mandala tealight holder by Veda Kannure, lit from the centre, with layered blue petals, white dots and mirror pieces.">
+                  </picture>
+                  <span class="work__see" aria-hidden="true">View artwork <svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg></span>
+                </div>
+                <div class="work__body">
+                  <p class="work__cat">Tealight Holder</p>
+                  <h3 class="work__title">Royal Radiance</h3>
+                  <p class="work__desc">Where elegance and energy shine through every dot.</p>
+                </div>
+              </article>
+            </li>
+            <li class="work" data-full="images/portfolio/harvest-pumpkins-pen-and-ink.jpg" data-desc="Harvest the magic of fall. This pen &amp; ink artwork captures the textures and patterns of autumn, from pumpkins to falling leaves. Every detail is meticulously crafted, creating a harmonious composition that celebrates the season’s harvest. With each line and dot, it reflects nature’s bounty and the quiet grace of fall, blending texture, form and warmth into a timeless tribute.">
+              <article class="work__card">
+                <div class="work__frame">
+                  <picture>
+                    <source srcset="images/portfolio/harvest-pumpkins-pen-and-ink.webp" type="image/webp">
+                    <img src="images/portfolio/harvest-pumpkins-pen-and-ink.jpg" width="1400" height="1041" loading="lazy" decoding="async" alt="Nature’s Bounty, pen and ink drawing by Veda Kannure of pumpkins and squash filled with patterns, surrounded by leaves, flowers, vines and acorns.">
+                  </picture>
+                  <span class="work__see" aria-hidden="true">View artwork <svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4"/></svg></span>
+                </div>
+                <div class="work__body">
+                  <p class="work__cat">Pen &amp; Ink</p>
+                  <h3 class="work__title">Nature’s Bounty</h3>
+                  <p class="work__desc">Harvest the magic of fall.</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+
+        <div class="portfolio__nav">
+          <div class="portfolio__dots" role="tablist" aria-label="Choose an artwork"></div>
+          <p class="portfolio__count" aria-live="polite"><span data-count-current>01</span> / <span data-count-total>06</span></p>
+        </div>
+
+        <span class="portfolio__cursor" aria-hidden="true">View artwork</span>
+      </section>
+      </div>
+
+      <!-- In the studio: quote, short intro, CTAs and a strip of Veda's process reels -->
+      <section class="studio-reels" id="studio" aria-labelledby="reels-title">
+        <div class="studio-reels__head">
+          <h2 class="studio-reels__title" id="reels-title">In The Studio</h2>
+          <span class="studio-reels__rule" aria-hidden="true"></span>
+          <blockquote class="studio-reels__quote">
+            <p>“Colours dance, patterns sing, in the world of dot mandala art.”</p>
+          </blockquote>
+          <p class="studio-reels__text">A peek at the process behind each piece: every dot placed by hand, every pattern built slowly, one layer at a time.</p>
+          <div class="studio-reels__ctas">
+            <a class="button-secondary button--ivory" href="https://www.instagram.com/artnest_treasures/" target="_blank" rel="noopener" data-decode>Follow on Instagram</a>
+          </div>
+        </div>
+
+        <ul class="studio-reels__strip">
+            <li class="reel">
+              <video src="videos/web/video-4.mp4#t=0.1" muted loop autoplay playsinline preload="metadata" aria-label="Painting a round wooden board with a black base coat"></video>
+            </li>
+            <li class="reel">
+              <video src="videos/web/video-3.mp4#t=0.1" muted loop autoplay playsinline preload="metadata" aria-label="Dotting a mandala centre onto the black board"></video>
+            </li>
+            <li class="reel">
+              <video src="videos/web/11.mp4#t=0.1" muted loop autoplay playsinline preload="metadata" aria-label="Setting up a tealight holder on its plate, ready to paint"></video>
+            </li>
+            <li class="reel">
+              <video src="videos/web/112.mp4#t=0.1" muted loop autoplay playsinline preload="metadata" aria-label="The plain black tealight holder before painting"></video>
+            </li>
+            <li class="reel">
+              <video src="videos/web/video.mp4#t=0.1" muted loop autoplay playsinline preload="metadata" aria-label="Dot petals forming around the tealight holder"></video>
+            </li>
+            <li class="reel">
+              <video src="videos/web/video-1.mp4#t=0.1" muted loop autoplay playsinline preload="metadata" aria-label="Pink, orange and white dots building the mandala"></video>
+            </li>
+            <li class="reel">
+              <video src="videos/web/video-2.mp4#t=0.1" muted loop autoplay playsinline preload="metadata" aria-label="The finished dot mandala tealight holder"></video>
+            </li>
+        </ul>
+      </section>
+
+      <!-- Kind words: client testimonials, one large quote at a time (css/testimonials.css, js/testimonials.js).
+           To add a testimonial, copy one <li class="kw-slide"> and edit it; the counter, dots and arrows update themselves. -->
+      <section class="kind-words" id="kind-words" aria-labelledby="kw-title" aria-roledescription="carousel">
+        <div class="kw-wrap">
+          <header class="kw-head">
+            <p class="kw-eyebrow">Kind words</p>
+            <h2 class="kw-title" id="kw-title">Treasured by <em>those</em> who took one home</h2>
+            <p class="kw-sub">Notes from collectors, families and studios who now live with a piece of ArtNest.</p>
+            <div class="kw-controls">
+              <button class="kw-arrow kw-arrow--prev" type="button" aria-label="Previous testimonial"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M16 5H2M6 1 2 5l4 4"/></svg></button>
+              <p class="kw-count" aria-live="polite"><span data-kw-cur>01</span> <span class="kw-count__sep">/</span> <span data-kw-total>03</span></p>
+              <button class="kw-arrow kw-arrow--next" type="button" aria-label="Next testimonial"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4"/></svg></button>
+            </div>
+          </header>
+
+          <div class="kw-stage">
+            <ul class="kw-track">
+              <li class="kw-slide" aria-roledescription="slide">
+                <figure class="kw-card">
+                  <p class="kw-context">A gift for a teacher · “Nurturing growth under the gentle light of wisdom”</p>
+                  <blockquote class="kw-quote">
+                    <p class="kw-pull">“The owl, symbolizing wisdom and guidance, feels like the perfect tribute to a teacher.”</p>
+                    <div class="kw-full">
+                      <p>I ordered this breathtaking dot mandala art as a gift for my daughter’s teacher, and I couldn’t be happier with how beautifully it turned out. The intricate detailing, vibrant colors, and mesmerizing patterns make it a truly special piece. The owl, symbolizing wisdom and guidance, feels like the perfect tribute to a teacher who has been a source of knowledge, inspiration, and encouragement.</p>
+                      <p>This artwork is not just visually stunning but also carries a sense of warmth and appreciation. It’s a heartfelt way to say thank you to someone who has played such a meaningful role in my daughter’s learning journey. I’m sure it will be cherished just as much as the dedication and craftsmanship that went into creating it.</p>
+                      <p>Highly recommend this as a unique and thoughtful gift!</p>
+                    </div>
+                  </blockquote>
+                  <figcaption class="kw-by">
+                    <span class="kw-mono" aria-hidden="true">SD</span>
+                    <span class="kw-who"><strong>Shruti D</strong><span>Fremont, CA</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="kw-slide" aria-roledescription="slide">
+                <figure class="kw-card">
+                  <p class="kw-context">A piece made by her sister</p>
+                  <blockquote class="kw-quote">
+                    <p class="kw-pull">“Her ability to weave emotions into her art is truly remarkable.”</p>
+                    <div class="kw-full">
+                      <p>This piece of art, created by my incredibly talented sister, holds a special place in my heart. Ever since she was a child, her creativity and deep emotional intelligence have shone through in everything she does, and this artwork is no exception. It perfectly captures my joy and gratitude for the sun’s warmth and light each morning, while reassuring me in the evening that the sunrise will come again.</p>
+                      <p>Her ability to weave emotions into her art is truly remarkable, and this piece radiates a sense of hope and positivity that I cherish deeply. I am so proud of her and grateful for this meaningful and inspiring creation!</p>
+                    </div>
+                  </blockquote>
+                  <figcaption class="kw-by">
+                    <span class="kw-mono" aria-hidden="true">MH</span>
+                    <span class="kw-who"><strong>Megha Honna</strong><span>Raleigh, NC</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="kw-slide" aria-roledescription="slide">
+                <figure class="kw-card">
+                  <p class="kw-context">Commissioned for an office</p>
+                  <blockquote class="kw-quote">
+                    <p class="kw-pull">“It has become the focal point of our cabin.”</p>
+                    <div class="kw-full">
+                      <p>Dear Veda Kannure, I am writing to express my sincere appreciation for the incredible Dot Mandala artwork you have created for our office. It has become the focal point of our cabin. Your artistic talent, precision, and creativity are truly inspiring. The intricate details and harmonious patterns in your work reflect not only skill but also deep dedication and passion for the art form.</p>
+                      <p>Your ability to blend traditional elements with contemporary aesthetics has resulted in a masterpiece that captivates and brings a sense of peace and positivity. It is evident that a great amount of patience and effort has gone into crafting such a stunning piece.</p>
+                      <p>Thank you for sharing your artistic vision and enriching the world with your beautiful Dot Mandala art. I look forward to seeing more of your amazing work in the future. Wishing you continued success in your artistic journey.</p>
+                    </div>
+                  </blockquote>
+                  <figcaption class="kw-by">
+                    <span class="kw-mono" aria-hidden="true">SB</span>
+                    <span class="kw-who"><strong>Sheriff Builders</strong><span>Office commission</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+          <div class="kw-dots" role="tablist" aria-label="Choose a testimonial"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (shared by all pages) -->
+    <footer class="site-footer" id="contact" aria-labelledby="footer-title">
+      <svg class="site-footer__mandala" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false"></svg>
+
+      <div class="site-footer__inner">
+        <div class="site-footer__cols">
+          <nav class="site-footer__col" aria-label="Footer">
+            <h2 class="site-footer__heading">Website</h2>
+            <ul class="site-footer__links">
+              <li><a href="#top">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="art.html">My Art</a></li>
+            </ul>
+          </nav>
+
+          <div class="site-footer__col site-footer__col--contact">
+            <h2 class="site-footer__heading" id="footer-title">Say Hello</h2>
+            <p class="site-footer__quote">Where every piece of art is a treasure waiting to be discovered. Come for the art, stay for the experience. Find your creative treasure at ArtNest Treasures.</p>
+            <p class="site-footer__lead">Contact me for custom pieces, collaborations, or to chat about creative ideas.</p>
+            <ul class="site-footer__links site-footer__links--contact">
+              <li><a href="mailto:artnesttreasures@gmail.com">artnesttreasures@gmail.com</a></li>
+              <li><a href="tel:+18048137356">(804) 813 7356</a></li>
+            </ul>
+          </div>
+
+          <nav class="site-footer__col site-footer__col--follow" aria-label="Follow ArtNest Treasures">
+            <h2 class="site-footer__heading">Follow</h2>
+            <ul class="site-footer__links">
+              <li><a href="https://www.instagram.com/artnest_treasures/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="https://wa.me/18048137356" target="_blank" rel="noopener" data-whatsapp>WhatsApp</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <p class="site-footer__wordmark" aria-hidden="true"><span>ArtNest</span> <span>Treasures</span></p>
+
+        <div class="site-footer__base">
+          <p><span class="site-footer__dot" aria-hidden="true"></span>Where Creativity Finds Its Home.</p>
+          <p>© <span data-year>2026</span> ArtNest Treasures · Veda Kannure</p>
+          <p>Independent Women-Led Art Studio</p>
+        </div>
+      </div>
+    </footer>
+
+    <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></a>
+
+    <!-- Full-size artwork viewer -->
+    <dialog class="lightbox" aria-labelledby="lightbox-title">
+      <button class="lightbox__close" type="button" aria-label="Close">×</button>
+      <figure class="lightbox__figure">
+        <div class="lightbox__frame">
+          <div class="lightbox__mat">
+            <img class="lightbox__img" src="" alt="">
+          </div>
+        </div>
+        <figcaption>
+          <p class="work__cat lightbox__cat"></p>
+          <p class="lightbox__title" id="lightbox-title"></p>
+          <p class="lightbox__desc"></p>
+          <a class="button-primary lightbox__buy" href="https://wa.me/18048137356" target="_blank" rel="noopener" data-enquire-piece data-decode>Enquire about this piece</a>
+        </figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous artwork">←</button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next artwork">→</button>
+    </dialog>
+
+</body>
+</html>

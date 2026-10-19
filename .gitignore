@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Raw source photos and videos (originals kept locally; the site uses the
+# polished copies in images/art, images/portfolio, images/process, videos/web …)
+images/Art page images/
+images/About page images/
+images/My art Page images/
+images/WhatsApp Video *.mp4
+videos/*.mov
