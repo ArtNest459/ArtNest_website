@@ -16,9 +16,9 @@
   const count = loader.querySelector(".loader__count");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const MIN_TIME = 2600;            // ms, shortest the loader will run
+  const MIN_TIME = 1600;            // ms, shortest the loader will run
   const STOPS = [-376, -207, -104, 0]; // tool offsets (SVG units) at 0, ⅓, ⅔, 1
-  const REVEAL_TIME = 1000;         // ms for the circle to open the page
+  const REVEAL_TIME = 900;          // ms for the circle to open the page
 
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 

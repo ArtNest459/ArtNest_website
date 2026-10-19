@@ -1,8 +1,7 @@
 /* =========================================
    ARTNEST TREASURES — KIND WORDS (testimonials)
-   Builds the dots and counter from however many .kw-slide items
-   there are, slides the track with a transform (arrows,
-   dots, swipe or arrow keys), and dims the slides that are not current.
+   Builds the counter from however many .kw-slide items there are and
+   shows one at a time (arrows, swipe or arrow keys), with no animation.
    ========================================= */
 
 (() => {
@@ -18,7 +17,6 @@
   const next = section.querySelector(".kw-arrow--next");
   const cur = section.querySelector("[data-kw-cur]");
   const total = section.querySelector("[data-kw-total]");
-  const dotsBox = section.querySelector(".kw-dots");
   const pad = (i) => String(i).padStart(2, "0");
 
   total.textContent = pad(n);
@@ -41,19 +39,8 @@
   });
   slides.forEach((s, i) => s.setAttribute("aria-label", `${i + 1} of ${n}`));
 
-  const dots = slides.map((s, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "kw-dot";
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-label", `Testimonial ${i + 1}`);
-    b.addEventListener("click", () => go(i));
-    dotsBox.appendChild(b);
-    return b;
-  });
-
   // a single testimonial needs no controls
-  if (n < 2) section.querySelector(".kw-controls").hidden = dotsBox.hidden = true;
+  if (n < 2) section.querySelector(".kw-controls").hidden = true;
 
   let active = -1;
   const setActive = (i) => {
@@ -63,7 +50,6 @@
       s.classList.toggle("is-current", k === i);
       s.setAttribute("aria-hidden", String(k !== i));
     });
-    dots.forEach((d, k) => d.setAttribute("aria-selected", String(k === i)));
     cur.textContent = pad(i + 1);
     prev.disabled = i === 0;
     next.disabled = i === n - 1;

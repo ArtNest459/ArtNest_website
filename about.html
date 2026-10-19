@@ -21,7 +21,6 @@
   <script src="js/footer.js" defer></script>
   <script src="js/damselfly.js" defer></script>
   <script src="js/studio.js" defer></script>
-  <script src="js/artworks.js" defer></script>
   <script src="js/about-cycle.js" defer></script>
 </head>
 <body id="top">
@@ -125,10 +124,6 @@
       <section class="studio-intro" aria-labelledby="studio-title">
         <!-- Faint full-width mandala layout template (drawn by js/studio.js) -->
         <svg class="intro-mandala" viewBox="-560 -560 1120 1120" aria-hidden="true" focusable="false"></svg>
-        <!-- dots painted onto the right half of the template (js/about-cycle.js) -->
-        <div class="intro-dots-wrap" aria-hidden="true">
-          <svg class="intro-mandala intro-mandala--dots" viewBox="-560 -560 1120 1120" aria-hidden="true" focusable="false"></svg>
-        </div>
 
         <div class="studio-wrap">
           <div class="studio-intro__grid">
@@ -238,12 +233,12 @@
             </p>
           </div>
 
-          <figure class="studio-practice__art" data-reveal>
-            <!-- Veda's blue peacock-feather mandala, drawn in SVG after her original (js/artworks.js) -->
-            <div class="artwork artwork--plate">
-              <svg class="art-svg art-plate" viewBox="-500 -500 1000 1000" role="img"
-                   aria-label="Drawing of Veda Kannure’s blue dot mandala: an evil-eye centre in a field of white dots, surrounded by rings of peacock-feather petals in royal blue, turquoise and aqua, with gold mirror drops and a beaded rim."></svg>
+          <figure class="studio-practice__art">
+            <!-- Veda's "Sapphire Symphony" dot mandala (photo, no animation) -->
+            <div class="practice-photo practice-photo--cutout">
+              <picture><source srcset="images/portfolio/evil-eye-peacock-mandala.webp" type="image/webp"><img src="images/portfolio/evil-eye-peacock-mandala.png" width="1142" height="1132" alt="Sapphire Symphony, a blue dot mandala by Veda Kannure with an evil eye at its centre, rings of peacock-feather petals, crystal gems and mirrors" loading="lazy" decoding="async"></picture>
             </div>
+            <figcaption class="studio-caption">Sapphire Symphony</figcaption>
           </figure>
         </div>
       </section>
@@ -275,11 +270,10 @@
             </p>
           </div>
 
-          <figure class="studio-practice__art" data-reveal>
-            <!-- Veda's pen & ink barrel and grapes, redrawn in SVG after her original (js/artworks.js) -->
-            <div class="artwork artwork--ink">
-              <svg class="art-svg art-wine" viewBox="0 0 640 600" role="img"
-                   aria-label="Pen and ink drawing after Veda Kannure: a wooden barrel with hoops and fine wood grain, topped with grapes and vine leaves, beside a flower-dotted bottle, against a plank wall."></svg>
+          <figure class="studio-practice__art">
+            <!-- Veda's "Timeless Vintage" pen & ink drawing (photo, no animation) -->
+            <div class="practice-photo practice-photo--cutout">
+              <picture><source srcset="images/art/timeless-vintage-ink.webp" type="image/webp"><img src="images/art/timeless-vintage-ink.png" width="916" height="548" alt="Timeless Vintage, a pen and ink drawing by Veda Kannure of a wine barrel, wine glasses, a bottle, cheese and a basket of spilling grapes" loading="lazy" decoding="async"></picture>
             </div>
             <figcaption class="studio-caption">Stories told through lines, shades, and details.</figcaption>
           </figure>

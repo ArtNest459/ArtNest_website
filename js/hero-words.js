@@ -16,7 +16,7 @@
   const root = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const WORD_EVERY = 4500;   // ms each word stays
+  const WORD_EVERY = 6500;   // ms each word stays (slow, quiet accent)
 
   // start hidden (JS is running), then reveal once the loader has gone
   title.classList.add("is-ready");
@@ -42,7 +42,7 @@
     // begin changing words once the opening reveal has finished
     setTimeout(() => {
       cycle(words, WORD_EVERY);
-    }, 3200);
+    }, 4500);
   };
 
   if (!root.classList.contains("is-loading")) {

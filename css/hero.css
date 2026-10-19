@@ -531,7 +531,12 @@ a {
 
 /* the incoming piece bounces in once the outgoing one has gone */
 .hero-view.is-shown.is-entering {
-  animation: view-bounce 950ms cubic-bezier(0.25, 1, 0.4, 1) 420ms both;
+  animation: view-fade 900ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+@keyframes view-fade {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
 @keyframes view-bounce {
@@ -1051,3 +1056,6 @@ a {
     opacity: 1;
   }
 }
+
+/* Minimal hero: the line burst behind the hero is not shown */
+.hero-burst { display: none; }

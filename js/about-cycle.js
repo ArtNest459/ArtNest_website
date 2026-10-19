@@ -1,9 +1,6 @@
 /* =========================================
    ARTNEST TREASURES — ABOUT INTRO ARTWORK CYCLE
-   1 · Once the background template has drawn, its right half fills
-       with dots, ring by ring. The dotted half then turns slowly with
-       the template; it fades out as it passes to the left (behind the
-       text) and reappears as it comes round to the right.
+   1 · (The background template draws once and stays still.)
    2 · A dark peepal (heart) leaf draws itself with a warm dot mandala
        (after Veda's painted leaf).
    3 · A pen & ink dragonfly flies in, rests on the leaf, then flies
@@ -60,30 +57,8 @@
     return view;
   };
 
-  /* ---------- 1 · Dots fill the right half of the background template ---------- */
-  const tpl = document.querySelector(".intro-mandala--dots");
-  let dotsDone = 0;
-  if (tpl) {
-    const COLORS = ["#2E2E2B", "#2F5D3A", "#C45A2E", "#8A6A45"];
-    const T0 = 2600; // after the template's rings have drawn
-    let row = 0, t = T0;
-    for (let r = 120; r <= 545; r += 20, row++) {
-      const size = 3 + (r / 545) * 6.5;
-      const span = Math.PI; // right half: from 12 o'clock round to 6 o'clock
-      const n = Math.max(6, Math.round((span * r) / (size * 2.9)));
-      for (let k = 0; k <= n; k++) {
-        const a = -Math.PI / 2 + (k / n) * span + (row % 2) * (span / n / 2);
-        if (a > Math.PI / 2) continue;
-        el("circle", {
-          class: "cv-dot", cx: r1(Math.cos(a) * r), cy: r1(Math.sin(a) * r), r: r1(size),
-          fill: COLORS[row % COLORS.length], style: `--d:${Math.round(t + (k / n) * 650)}ms`,
-        }, tpl);
-      }
-      t += 120;
-    }
-    dotsDone = t + 900;
-    requestAnimationFrame(() => tpl.classList.add("is-shown"));
-  }
+  // the leaf follows once the background template has drawn
+  const dotsDone = 1800;
 
   let peepal = null;
 
@@ -139,7 +114,7 @@
   const leaf = host.querySelector(".icv");
   const show = () => leaf && leaf.classList.add("is-shown");
 
-  if (reduce) { if (tpl) tpl.classList.add("is-shown"); show(); return; }
+  if (reduce) { show(); return; }
 
   const drawTime = () => {
     let max = 0;

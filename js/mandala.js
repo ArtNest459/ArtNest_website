@@ -239,7 +239,7 @@
 
   /* ---------- Drawing loop ---------- */
 
-  const SPEED = 1.5; // timeline playback rate
+  const SPEED = 2.2; // timeline playback rate (quick, unhurried finish)
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   // Gentle overshoot, like paint settling as the dot is pressed down
@@ -707,11 +707,10 @@
 })();
 
 
-/* ---------- Plate → leaf → pumpkin, cycling automatically ----------
-   Once the plate is complete the hero shows each artwork in turn: the
-   current piece shrinks away and the next bounces in, then holds for a
-   few seconds after drawing. Pauses while hovered or the tab is hidden;
-   dragging left/right (or ← / →) moves through them by hand. */
+/* ---------- Plate → leaf → pumpkin, by hand ----------
+   The finished plate stays put (no automatic cycling, to keep the hero
+   calm). Dragging left/right (or ← / →) moves through the pieces; the
+   next one fades in softly and draws itself. */
 
 (() => {
   const toggle = document.querySelector("[data-mandala]");
@@ -719,10 +718,7 @@
   const views = [".mandala--art", ".mandala--leaf", ".mandala--pumpkin"]
     .map((sel) => toggle.querySelector(sel)).filter(Boolean);
   const LABELS = ["Dot mandala plate", "Dot mandala on a leaf", "Pen and ink pumpkin"];
-  // how long each piece stays (includes its drawing time)
-  const HOLD = [6000, 8500, 8500];
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let current = 0, timer = 0, hovering = false;
+  let current = 0;
 
   const render = () => {
     views.forEach((v, i) => {
@@ -746,27 +742,7 @@
     current = i;
     views[i].classList.add("is-entering");
     render();
-    schedule();
   };
-
-  const schedule = () => {
-    clearTimeout(timer);
-    if (reduce) return;
-    timer = setTimeout(function tick() {
-      if (document.hidden || hovering) { timer = setTimeout(tick, 1000); return; }
-      go(current + 1);
-    }, HOLD[current]);
-  };
-
-  // start cycling once the plate has finished drawing
-  const begin = () => schedule();
-  if (toggle.classList.contains("is-complete")) begin();
-  else new MutationObserver((m, obs) => {
-    if (toggle.classList.contains("is-complete")) { obs.disconnect(); begin(); }
-  }).observe(toggle, { attributes: true, attributeFilter: ["class"] });
-
-  toggle.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
-  toggle.addEventListener("pointerleave", () => { hovering = false; });
 
   // manual: drag / swipe or arrow keys
   let downX = null, dragged = false;

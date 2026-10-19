@@ -15,20 +15,6 @@
   color: var(--color-neutral-charcoal);
 }
 
-/* a quiet dotted ring behind the quotes, a nod to the dot work */
-.kind-words::before {
-  content: "";
-  position: absolute;
-  width: 640px;
-  height: 640px;
-  right: -200px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'><g fill='none' stroke='%23C45A2E' stroke-linecap='round'><circle r='96' stroke-width='2' stroke-dasharray='0 7'/><circle r='80' stroke-width='1.6' stroke-dasharray='0 6'/><circle r='64' stroke-width='2.4' stroke-dasharray='0 8'/><circle r='48' stroke-width='1.4' stroke-dasharray='0 5'/><circle r='32' stroke-width='2' stroke-dasharray='0 6'/></g></svg>") center / contain no-repeat;
-  opacity: 0.12;
-  pointer-events: none;
-}
-
 .kw-wrap {
   position: relative;
   max-width: var(--container-max-width);
@@ -155,7 +141,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* inner padding keeps the dotted monogram ring and hanging quote mark
@@ -166,12 +151,7 @@
   padding: var(--space-3) var(--space-6) var(--space-4) var(--space-4);
 }
 
-.kw-card {
-  margin: 0;
-  transition: opacity 600ms ease;
-}
-
-.kw-slide:not(.is-current) .kw-card { opacity: 0.25; }
+.kw-card { margin: 0; }
 
 .kw-context {
   display: inline-block;
@@ -223,7 +203,7 @@
   margin-top: var(--space-7);
 }
 
-/* monogram inside a ring of dots */
+/* monogram */
 .kw-mono {
   position: relative;
   display: grid;
@@ -239,13 +219,6 @@
   color: var(--color-brand-warm-ivory);
 }
 
-.kw-mono::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  border: 2px dotted var(--color-brand-burnt-orange);
-}
 
 .kw-who { display: grid; gap: 2px; }
 
@@ -281,37 +254,6 @@
 
 @media (max-width: 768px) { .kw-more { display: inline-block; } }
 
-/* ---------- Dots (built by js/testimonials.js) ---------- */
-
-.kw-dots {
-  grid-column: 2;
-  display: flex;
-  padding-left: var(--space-4); /* line up with the slide content */
-  gap: 10px;
-  margin-top: var(--space-7);
-}
-
-.kw-dot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(46, 46, 43, 0.18);
-  cursor: pointer;
-  transition: background-color 300ms ease, transform 300ms ease;
-}
-
-.kw-dot[aria-selected="true"] {
-  background: var(--color-brand-burnt-orange);
-  transform: scale(1.3);
-}
-
-.kw-dot:focus-visible {
-  outline: 2px solid var(--color-brand-burnt-orange);
-  outline-offset: 3px;
-}
-
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1024px) {
@@ -320,12 +262,10 @@
     padding-inline: var(--container-padding-tablet);
   }
   .kw-head { position: static; margin-bottom: var(--space-8); }
-  .kw-dots { grid-column: 1; }
 }
 
 @media (max-width: 768px) {
   .kind-words { padding: var(--space-9) 0; }
-  .kind-words::before { width: 380px; height: 380px; right: -170px; top: 120px; transform: none; }
   .kw-wrap { padding-inline: var(--container-padding-mobile); }
   .kw-head { margin-bottom: var(--space-7); }
   .kw-controls { margin-top: var(--space-6); }
@@ -333,7 +273,6 @@
   .kw-full { padding-left: var(--space-4); }
   .kw-context { margin-bottom: var(--space-5); }
   .kw-slide { padding: var(--space-3) var(--space-3) var(--space-4); }
-  .kw-dots { padding-left: var(--space-3); }
 
   /* long notes fold to a few lines on phones */
   .kw-full:not(.is-open) p:not(:first-child) { display: none; }
@@ -345,7 +284,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .kw-track { transition: none; }
-  .kw-card { transition: none; }
-}
