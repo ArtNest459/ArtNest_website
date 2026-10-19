@@ -707,10 +707,11 @@
 })();
 
 
-/* ---------- Plate → leaf → pumpkin, by hand ----------
-   The finished plate stays put (no automatic cycling, to keep the hero
-   calm). Dragging left/right (or ← / →) moves through the pieces; the
-   next one fades in softly and draws itself. */
+/* ---------- Plate → leaf → pumpkin, one after another ----------
+   Once the plate is complete the hero shows each artwork in turn,
+   automatically: the current piece fades away, the next fades in and
+   draws itself, then rests before moving on. No dragging. Pauses while
+   the tab is hidden; reduced-motion visitors keep the plate. */
 
 (() => {
   const toggle = document.querySelector("[data-mandala]");
@@ -718,7 +719,11 @@
   const views = [".mandala--art", ".mandala--leaf", ".mandala--pumpkin"]
     .map((sel) => toggle.querySelector(sel)).filter(Boolean);
   const LABELS = ["Dot mandala plate", "Dot mandala on a leaf", "Pen and ink pumpkin"];
-  let current = 0;
+  // time on screen per piece, including its ~2.5s drawing: each finished
+  // piece then rests ~5s, long enough to look at, short enough to flow
+  const HOLD = [6500, 8000, 8000];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, timer = 0;
 
   const render = () => {
     views.forEach((v, i) => {
@@ -728,43 +733,36 @@
       v.classList.toggle("is-after", i > current);
     });
     toggle.classList.toggle("show-alt", current !== 0);
-    toggle.setAttribute("aria-label", `${LABELS[current]} — drag left or right for more artworks`);
+    toggle.setAttribute("aria-label", LABELS[current]);
   };
 
   const go = (i) => {
-    if (!toggle.classList.contains("is-complete")) return;
     i = (i + views.length) % views.length;
     if (i === current) return;
     views.forEach((v) => v.classList.remove("is-entering"));
-    // restart the incoming piece's drawing and bounce
+    // restart the incoming piece's drawing and fade
     views[i].classList.remove("is-shown");
     void views[i].getBoundingClientRect();
     current = i;
     views[i].classList.add("is-entering");
     render();
+    schedule();
   };
 
-  // manual: drag / swipe or arrow keys
-  let downX = null, dragged = false;
-  toggle.addEventListener("pointerdown", (e) => {
-    if (!toggle.classList.contains("is-complete")) return;
-    downX = e.clientX; dragged = false;
-    toggle.classList.add("is-dragging");
-    toggle.setPointerCapture?.(e.pointerId);
-  });
-  toggle.addEventListener("pointerup", (e) => {
-    toggle.classList.remove("is-dragging");
-    if (downX === null) return;
-    const dx = e.clientX - downX;
-    downX = null;
-    if (Math.abs(dx) > 50) { dragged = true; go(current + (dx < 0 ? 1 : -1)); }
-  });
-  toggle.addEventListener("pointercancel", () => { downX = null; toggle.classList.remove("is-dragging"); });
-  toggle.addEventListener("click", (e) => { if (dragged) { e.stopImmediatePropagation(); dragged = false; } }, true);
-  toggle.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(current + 1); }
-    if (e.key === "ArrowRight") { e.preventDefault(); go(current - 1); }
-  });
+  const schedule = () => {
+    clearTimeout(timer);
+    if (reduce || views.length < 2) return;
+    timer = setTimeout(function tick() {
+      if (document.hidden) { timer = setTimeout(tick, 1000); return; }
+      go(current + 1);
+    }, HOLD[current]);
+  };
+
+  // start once the plate has finished drawing
+  if (toggle.classList.contains("is-complete")) schedule();
+  else new MutationObserver((m, obs) => {
+    if (toggle.classList.contains("is-complete")) { obs.disconnect(); schedule(); }
+  }).observe(toggle, { attributes: true, attributeFilter: ["class"] });
 
   render();
 })();

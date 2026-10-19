@@ -562,12 +562,7 @@ a {
 }
 
 .hero__illustration.is-complete {
-  cursor: grab;
-  touch-action: pan-y;
-}
-
-.hero__illustration.is-dragging {
-  cursor: grabbing;
+  cursor: default;
 }
 
 /* leaf & pumpkin draw themselves each time they are shown */
@@ -1056,6 +1051,3 @@ a {
     opacity: 1;
   }
 }
-
-/* Minimal hero: the line burst behind the hero is not shown */
-.hero-burst { display: none; }
