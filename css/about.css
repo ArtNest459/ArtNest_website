@@ -1,9 +1,9 @@
 /* =========================================
    ARTNEST TREASURES — ABOUT STATEMENT
-   One full screen: large uppercase statement in bold sans,
-   with italic serif emphasis; a hand-drawn circle around
-   "beauty", a rotating badge and Veda's signature.
-   Words, circle and signature reveal on scroll (js/reveal.js).
+   One full screen, editorial: a sentence-case serif statement with
+   italic emphasis, a quieter sans paragraph with a hand-drawn circle
+   around "beauty", one authentic artwork, the badge and Veda's
+   signature. Text, circle and signature reveal on scroll (js/reveal.js).
    ========================================= */
 
 .about {
@@ -18,7 +18,7 @@
 .about__inner {
   display: flex;
   flex-direction: column;
-  gap: clamp(var(--space-6), 6vh, var(--space-8));
+  gap: clamp(var(--space-5), 4.5vh, var(--space-7));
 
   width: 100%;
   max-width: var(--container-max-width);
@@ -69,52 +69,67 @@
 }
 
 
-/* ---------- Statement ---------- */
+/* ---------- Statement ----------
+   Full-width editorial layout: a large serif statement across the page,
+   then the supporting paragraph (with the two artwork pills) on the left
+   and the badge and signature on the right. */
+
+.about__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  column-gap: clamp(var(--space-7), 6vw, var(--space-10));
+  row-gap: clamp(var(--space-6), 6vh, var(--space-9));
+  margin: auto 0;
+}
 
 .about__statement {
-  margin: auto 0;
-
-  font-family: var(--font-body);
-  font-size: clamp(1.75rem, min(3.1vw, 5.2vh), 3.25rem);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, min(4.6vw, 7.8vh), 5rem);
+  font-weight: var(--font-weight-display);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
   color: var(--color-neutral-charcoal);
+  text-wrap: balance;
+}
+
+.about__statement em,
+.about__support em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--font-weight-display);
+  color: var(--color-brand-forest-green);
+}
+
+.about__support {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.125rem, 1.45vw, 1.4rem);
+  line-height: 1.7;
+  color: rgba(46, 46, 43, 0.82);
   text-wrap: pretty;
 }
 
-/* A word and its trailing punctuation stay on one line */
-.about__statement .nowrap {
-  white-space: nowrap;
+.about__support em {
+  font-size: 1.22em;
+  line-height: 1;
 }
 
-/* Italic serif emphasis */
-.about__statement em {
-  font-family: var(--font-display);
-  font-size: 1.14em;
-  font-style: italic;
-  font-weight: var(--font-weight-display);
-  line-height: 0.9;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-/* Hand-drawn circle around "beauty" */
+/* Hand-drawn circle around "beauty": sized to the word, a fine stroke */
 .about__circled {
   position: relative;
   display: inline-block;
-  margin-inline: 0.22em; /* room for the drawn circle */
+  margin-inline: 0.3em 0.2em;
 }
 
 .about__circle {
   position: absolute;
-  top: -0.12em;
-  bottom: -0.2em;
-  left: -0.38em;
-  right: -0.32em;
+  top: -0.2em;
+  left: -0.35em;
   width: calc(100% + 0.7em);
-  height: calc(100% + 0.32em);
+  height: calc(100% + 0.4em);
   overflow: visible;
   pointer-events: none;
 }
@@ -122,7 +137,7 @@
 .about__circle path {
   fill: none;
   stroke: var(--color-brand-burnt-orange);
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
@@ -134,18 +149,18 @@
    the window, so the reveal never moves the surrounding words.
    --ratio (height ÷ width) is set per image in the HTML. */
 .about__thumb {
-  --card-w: 5.4em;
+  --card-w: 11em;
   --card-h: calc(var(--card-w) * var(--ratio, 1));
-  /* Window = DM Sans cap height, sitting on the baseline like a capital */
-  --win-w: 1.56em;
-  --win-h: 0.7em;
+  /* Window: a rounded pill about one line tall */
+  --win-w: 2.6em;
+  --win-h: 1.12em;
 
   position: relative;
   display: inline-block;
   width: var(--win-w);
   height: var(--win-h);
-  margin-inline: 0.08em;
-  vertical-align: baseline;
+  margin-inline: 0.15em 0.1em;
+  vertical-align: -0.24em;
 }
 
 .about__thumb img {
@@ -186,7 +201,7 @@
    Mandala: gilded gold with a dark beaded inlay (Indian traditional).
    Pen & ink: carved dark walnut with a gold bead band. */
 .about__frame {
-  --t: 0.4em; /* frame width */
+  --t: 0.85em; /* frame width */
   position: absolute;
   top: 50%;
   left: 50%;
@@ -227,15 +242,15 @@
 
 .about__frame .ring--outer { --in: 0; --w: var(--t); }
 .about__frame .ring--beads { --in: calc(var(--t) * 0.34); --w: calc(var(--t) * 0.3); }
-.about__frame .ring--liner { --in: calc(var(--t) - 0.07em); --w: 0.07em; }
+.about__frame .ring--liner { --in: calc(var(--t) - 0.14em); --w: 0.14em; }
 
 /* Cursor tilt: the opened artwork and its frame turn gently toward the
    pointer, in place (like the hero mandala). --tilt-x / --tilt-y
    (-1…1) are set by js/reveal.js. */
 /* The whole thumb (artwork + frame) turns as one piece. Selectors are
    specific enough to win over the statement's word-reveal rules. */
-.about .about__statement .about__thumb:hover,
-.about.is-inview .about__statement .about__thumb.w:hover {
+.about .about__support .about__thumb:hover,
+.about.is-inview .about__support .about__thumb.w:hover {
   transform:
     perspective(900px)
     rotateX(calc(var(--tilt-y, 0) * -7deg))
@@ -244,8 +259,8 @@
   transition-delay: 0ms;
 }
 
-.about .about__statement .about__thumb.is-tilting:hover,
-.about.is-inview .about__statement .about__thumb.w.is-tilting:hover {
+.about .about__support .about__thumb.is-tilting:hover,
+.about.is-inview .about__support .about__thumb.w.is-tilting:hover {
   transition: transform 180ms ease-out;
 }
 
@@ -261,10 +276,10 @@
    linen mat, with a fine ivory slip around the paper */
 .about__thumb--ink img {
   box-sizing: border-box;
-  padding: 0.3em;
+  padding: 0.6em;
   object-fit: contain;
   background:
-    linear-gradient(var(--color-brand-warm-ivory), var(--color-brand-warm-ivory)) center / calc(100% - 0.6em + 0.06em) calc(100% - 0.6em + 0.06em) no-repeat,
+    linear-gradient(var(--color-brand-warm-ivory), var(--color-brand-warm-ivory)) center / calc(100% - 1.2em + 0.12em) calc(100% - 1.2em + 0.12em) no-repeat,
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
     radial-gradient(ellipse 80% 80% at 40% 35%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.18)),
@@ -312,8 +327,8 @@
 
 .about__foot {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  justify-content: flex-end;
+  align-items: center;
   gap: var(--space-6);
 }
 
@@ -321,7 +336,7 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: clamp(96px, 9vw, 128px);
+  width: clamp(80px, 6.5vw, 100px);
   aspect-ratio: 1 / 1;
 }
 
@@ -332,9 +347,6 @@
   overflow: visible;
 }
 
-.about__badge-ring {
-  animation: about-spin 28s linear infinite;
-}
 
 .about__badge-ring text {
   font-family: var(--font-body);
@@ -350,7 +362,10 @@
 }
 
 .about__sign {
-  text-align: right;
+  display: grid;
+  justify-items: end;
+  /* clear the fixed back-to-top button in the corner */
+  margin-right: 72px;
 }
 
 .about__signature {
@@ -358,7 +373,7 @@
   padding-inline: 0.15em;
 
   font-family: var(--font-signature);
-  font-size: clamp(3.5rem, min(7vw, 11vh), 6.5rem);
+  font-size: clamp(2.25rem, min(3.4vw, 6vh), 3.25rem);
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -384,32 +399,25 @@
   background-color: currentColor;
 }
 
-@keyframes about-spin {
-  to { transform: rotate(360deg); }
-}
 
 
 /* ---------- Scroll reveal (only once JS has prepared it) ---------- */
 
-.about.is-ready .about__statement .w {
-  display: inline-block;
+.about.is-ready :is(.about__statement, .about__support) {
   opacity: 0;
-  transform: translateY(0.45em);
-  transition:
-    opacity 600ms ease,
-    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(var(--i) * 22ms);
+  transition: opacity 1000ms ease;
 }
 
-.about.is-inview .about__statement .w {
+.about.is-ready .about__support { transition-delay: 300ms; }
+
+.about.is-inview :is(.about__statement, .about__support) {
   opacity: 1;
-  transform: none;
 }
 
 .about.is-ready .about__circle path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1200ms cubic-bezier(0.65, 0, 0.35, 1) 1700ms;
+  transition: stroke-dashoffset 1200ms cubic-bezier(0.65, 0, 0.35, 1) 900ms;
 }
 
 .about.is-inview .about__circle path {
@@ -419,19 +427,19 @@
 /* The signature writes itself in from left to right */
 .about.is-ready .about__signature {
   clip-path: inset(-30% 100% -30% 0);
-  transition: clip-path 1800ms cubic-bezier(0.65, 0, 0.35, 1) 2100ms;
+  transition: clip-path 1800ms cubic-bezier(0.65, 0, 0.35, 1) 1300ms;
 }
 
 .about.is-inview .about__signature {
   clip-path: inset(-30% -10% -30% 0);
 }
 
-.about.is-ready :is(.about__meta, .about__badge, .about__sign-caption) {
+.about.is-ready :is(.about__meta, .about__sign-caption) {
   opacity: 0;
   transition: opacity 900ms ease 300ms;
 }
 
-.about.is-inview :is(.about__meta, .about__badge, .about__sign-caption) {
+.about.is-inview :is(.about__meta, .about__sign-caption) {
   opacity: 1;
 }
 
@@ -444,47 +452,56 @@
   }
 }
 
+@media (max-width: 900px) {
+  .about__body {
+    grid-template-columns: 1fr;
+  }
+
+  .about__foot {
+    justify-content: flex-end;
+  }
+}
+
 @media (max-width: 768px) {
   .about__inner {
     padding-inline: var(--container-padding-mobile);
   }
 
   .about__statement {
-    font-size: clamp(1.375rem, 6.2vw, 2rem);
-    line-height: 1.18;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.1rem, 9vw, 2.75rem);
+    line-height: 1.06;
   }
 
-  .about__statement em {
-    font-size: 1.1em;
-  }
-
-  .about__thumb {
-    margin-inline: 0.12em;
+  .about__support {
+    font-size: var(--font-size-body);
+    line-height: 1.7;
   }
 
   .about__meta p {
     display: none;
   }
 
-  .about__foot {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-6);
+  .about__inner {
+    padding-bottom: 96px; /* clear the back-to-top button */
   }
 
-  .about__sign {
-    order: -1;
-    text-align: left;
+  .about__foot {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
   }
 
   .about__badge {
-    width: 76px;
+    width: 64px;
+  }
+
+  .about__sign {
+    margin-right: 0;
   }
 
   .about__signature {
     padding-inline: 0;
-    font-size: clamp(3rem, 15vw, 4rem);
+    font-size: clamp(2rem, 9vw, 2.5rem);
   }
 
   .about__sign-caption {
@@ -498,16 +515,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about__badge-ring {
-    animation: none;
-  }
-
   .about__thumb img,
   .about__frame,
-  .about.is-ready .about__statement .w,
+  .about.is-ready :is(.about__statement, .about__support),
   .about.is-ready .about__circle path,
   .about.is-ready .about__signature,
-  .about.is-ready :is(.about__meta, .about__badge, .about__sign-caption) {
+  .about.is-ready :is(.about__meta, .about__sign-caption) {
     transition: none;
   }
 }
