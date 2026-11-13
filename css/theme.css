@@ -152,20 +152,11 @@ html.menu-open .theme-toggle {
   .theme-toggle { width: 40px; height: 40px; }
 }
 
-/* gentle cross-fade when switching (not on first load) */
-html.theme-changing,
-html.theme-changing * {
-  transition:
-    background-color 450ms ease,
-    color 450ms ease,
-    border-color 450ms ease,
-    fill 450ms ease,
-    stroke 450ms ease !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.theme-changing,
-  html.theme-changing * { transition: none !important; }
+/* quick cross-fade when switching (js/theme.js, View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: ease;
 }
 
 /* ---------- Background layout templates: quieter in dark mode ---------- */
