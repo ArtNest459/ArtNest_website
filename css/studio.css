@@ -55,13 +55,13 @@
 }
 
 /* Readable body copy */
-.studio-artist__copy > p:not([class]),
-.studio-practice__copy > p:not([class]) {
+.studio-artist__copy > p:is(:not([class]), .studio-copy),
+.studio-practice__copy > p:is(:not([class]), .studio-copy) {
   max-width: 34rem;
   margin: 0 0 var(--space-5);
 
   font-size: var(--font-size-body);
-  line-height: 1.82;
+  line-height: 1.78;
 }
 
 
@@ -386,30 +386,41 @@
 .word-build.is-ready .word-build__part:first-child .ch {
   display: inline-block;
   opacity: 0;
-  transform: scale(0.2);
-  transform-origin: 50% 70%;
-  transition:
-    opacity 450ms ease,
-    transform 700ms cubic-bezier(0.22, 1.25, 0.36, 1);
-  transition-delay: calc(var(--i) * 110ms);
+  translate: 0 0.22em;
+  filter: blur(6px);
 }
 
+/* transitions only on the way in, so nothing flashes before it starts */
 .word-build .word-build__part:first-child.is-in .ch {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
+  filter: none;
+  transition:
+    opacity 700ms ease,
+    filter 800ms ease,
+    translate 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 60ms);
 }
 
 /* "& Lines.": drawn on left to right like a pen line, with a fine
    stroke tracing beneath it as it goes */
-.word-build.is-ready .word-build__part:last-child {
+.word-build.is-ready .word-build__part:last-child,
+.has-reveal .word-build .word-build__part:last-child {
   position: relative;
   display: inline-block;
-  clip-path: inset(-0.2em 100% -0.3em 0);
-  transition: clip-path 1300ms cubic-bezier(0.65, 0, 0.35, 1);
+  opacity: 0;
+  translate: 0 0.18em;
+  filter: blur(6px);
 }
 
 .word-build .word-build__part:last-child.is-in {
-  clip-path: inset(-0.2em -0.1em -0.3em 0);
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  transition:
+    opacity 800ms ease,
+    filter 900ms ease,
+    translate 1100ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .word-build.is-ready .word-build__part:last-child::after {
@@ -425,7 +436,7 @@
   opacity: 0.55;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 1300ms cubic-bezier(0.65, 0, 0.35, 1) 150ms;
+  transition: transform 1100ms cubic-bezier(0.65, 0, 0.35, 1) 500ms;
 }
 
 .word-build .word-build__part:last-child.is-in::after {
@@ -658,6 +669,17 @@
   color: var(--color-brand-forest-green);
 }
 
+/* "An Architect's Eye. An Artist's Soul." under the Meet the artist heading */
+.studio-artist__subtitle {
+  margin: var(--space-3) 0 var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--font-size-subheading);
+  font-style: italic;
+  font-weight: var(--font-weight-display);
+  line-height: 1.3;
+  color: var(--color-brand-burnt-orange);
+}
+
 .studio-practice__subtitle {
   margin: var(--space-3) 0 var(--space-6);
 
@@ -792,15 +814,19 @@
 
 .has-reveal .studio [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
+  translate: 0 18px;
+  filter: blur(8px);
   transition:
     opacity 900ms ease,
-    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+    filter 1000ms ease,
+    translate 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .has-reveal .studio [data-reveal].is-inview {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
+  filter: none;
 }
 
 
@@ -856,7 +882,7 @@
   max-width: 22rem;
   margin: 0;
   font-size: var(--font-size-small);
-  line-height: 1.6;
+  line-height: 1.7;
   color: rgba(248, 245, 236, 0.82);
   text-align: right;
 }
@@ -1046,7 +1072,7 @@
 @media (min-width: 769px) and (max-height: 780px) {
   .studio-intro__text {
     font-size: var(--font-size-body);
-    line-height: 1.6;
+    line-height: 1.7;
   }
 }
 
@@ -1073,6 +1099,8 @@
   .word-build.is-ready .word-build__part::after {
     transition: opacity 400ms ease;
     transform: none;
+    translate: none;
+    filter: none;
     clip-path: none;
   }
 
@@ -1090,7 +1118,8 @@
   }
 
   .has-reveal .studio [data-reveal] {
-    transform: none;
+    translate: none;
+    filter: none;
     transition: opacity 400ms ease;
   }
 }
@@ -1140,15 +1169,15 @@
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.7vw, 1.5rem);
   font-style: italic;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #FBE7C6;
 }
 
-.stall__copy > p:not([class]) {
+.stall__copy > p:is(:not([class]), .studio-copy) {
   max-width: 34rem;
   margin: 0 0 var(--space-5);
   font-size: var(--font-size-body);
-  line-height: 1.82;
+  line-height: 1.78;
   color: rgba(248, 245, 236, 0.9);
 }
 
@@ -1224,7 +1253,7 @@
 
 @media (max-width: 1024px) {
   .stall__grid { grid-template-columns: 1fr; }
-  .stall__copy > p:not([class]) { max-width: 40rem; }
+  .stall__copy > p:is(:not([class]), .studio-copy) { max-width: 40rem; }
 }
 
 @media (max-width: 768px) {

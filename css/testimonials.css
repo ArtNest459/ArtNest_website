@@ -55,7 +55,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 3.8vw, 3.75rem);
   font-weight: var(--font-weight-display);
-  line-height: 1.02;
+  line-height: 1.1;
   letter-spacing: var(--letter-spacing-display);
   color: var(--color-neutral-charcoal);
 }
@@ -153,18 +153,6 @@
 
 .kw-card { margin: 0; }
 
-.kw-context {
-  display: inline-block;
-  margin: 0 0 var(--space-6);
-  padding: 6px 14px;
-  border: 1px solid rgba(196, 90, 46, 0.45);
-  border-radius: 999px;
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.04em;
-  color: var(--color-brand-burnt-orange);
-}
-
 .kw-quote { margin: 0; }
 
 /* the large pull quote */
@@ -173,7 +161,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.4vw, 3.25rem);
   font-weight: var(--font-weight-display);
-  line-height: 1.12;
+  line-height: 1.2;
   letter-spacing: -0.005em;
   color: var(--color-brand-forest-green);
   text-wrap: balance;
@@ -196,11 +184,53 @@
 
 .kw-full p:last-child { margin-bottom: 0; }
 
+/* who said it: monogram and name on the left; the occasion (and the
+   artwork's name) set like a gallery label on the right */
 .kw-by {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-4) var(--space-4);
+  max-width: 44rem;
   margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(46, 46, 43, 0.12);
+}
+
+.kw-about {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 0 auto;
+  max-width: 22rem;
+}
+
+.kw-about > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.kw-about dt {
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-brand-burnt-orange);
+}
+
+.kw-about dd {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  color: var(--color-neutral-charcoal);
+}
+
+.kw-about dd em {
+  font-family: var(--font-display);
+  font-size: 1.15em;
+  font-style: italic;
+  color: var(--color-brand-forest-green);
 }
 
 /* monogram */
@@ -237,23 +267,6 @@
   color: rgba(46, 46, 43, 0.55);
 }
 
-.kw-more {
-  display: none;
-  margin-top: var(--space-3);
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-brand-burnt-orange);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-@media (max-width: 768px) { .kw-more { display: inline-block; } }
-
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1024px) {
@@ -271,16 +284,9 @@
   .kw-controls { margin-top: var(--space-6); }
   .kw-arrow { width: 46px; height: 46px; }
   .kw-full { padding-left: var(--space-4); }
-  .kw-context { margin-bottom: var(--space-5); }
   .kw-slide { padding: var(--space-3) var(--space-3) var(--space-4); }
 
-  /* long notes fold to a few lines on phones */
-  .kw-full:not(.is-open) p:not(:first-child) { display: none; }
-  .kw-full:not(.is-open) p:first-child {
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+  /* the occasion drops under the name on phones */
+  .kw-about { margin-left: 0; flex-basis: 100%; max-width: none; }
 }
 

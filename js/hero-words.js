@@ -2,8 +2,8 @@
    ARTNEST TREASURES — HERO WORD ANIMATION
    "Where" fades in, the accent word rises in letter by letter, then
    "Finds Its Home." settles. Afterwards the accent word changes every
-   few seconds (Creativity → Imagination → Mindfulness → Inspiration →
-   Stories), unhurried, so it stays a quiet accent.
+   few seconds (Creativity → Stories → Imagination), unhurried, so it
+   stays a quiet accent.
    Waits for the intro loader; pauses when the tab is hidden; stays on
    "Creativity" for reduced-motion users.
    ========================================= */
@@ -19,7 +19,9 @@
   const WORD_EVERY = 6500;   // ms each word stays (slow, quiet accent)
 
   // start hidden (JS is running), then reveal once the loader has gone
+  const content = title.closest(".hero__content");
   title.classList.add("is-ready");
+  if (content) content.classList.add("is-ready");
   words.forEach((w) => w.classList.remove("is-active"));
 
   const cycle = (items, every) => {
@@ -37,7 +39,8 @@
 
   const start = () => {
     title.classList.add("is-in");
-    setTimeout(() => words[0].classList.add("is-active"), 350);
+    if (content) content.classList.add("is-in");
+    setTimeout(() => words[0].classList.add("is-active"), 260);
     if (reduce) return;
     // begin changing words once the opening reveal has finished
     setTimeout(() => {

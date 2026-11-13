@@ -541,7 +541,7 @@ html.menu-open .site-menu__meta { transition-delay: 600ms; }
   max-width: 24rem;
   margin: 0 0 var(--space-2);
   font-size: var(--font-size-small);
-  line-height: 1.55;
+  line-height: 1.68;
   color: rgba(248, 245, 236, 0.9);
 }
 

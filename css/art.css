@@ -157,7 +157,7 @@
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 8vw, 7.5rem);
   font-weight: var(--font-weight-display);
-  line-height: 0.9;
+  line-height: 1;
   letter-spacing: -0.01em;
   color: var(--color-brand-warm-ivory);
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
@@ -171,7 +171,7 @@
 .spiral__desc {
   margin: var(--space-4) 0 0;
   font-size: var(--font-size-body);
-  line-height: 1.6;
+  line-height: 1.7;
   color: rgba(248, 245, 236, 0.86);
 }
 
@@ -390,7 +390,7 @@
 .ls-title {
   font-family: var(--font-display);
   font-size: 1.375rem;
-  line-height: 1.15;
+  line-height: 1.25;
 }
 
 .ls-cat {
@@ -570,6 +570,34 @@
 .art-viewer__nav--next { right: var(--space-5); }
 
 /* ---------- Sound toggle ---------- */
+
+/* ---------- Opening entrance ----------
+   The intro text, the spiral • list switch and the name label rise
+   softly out of a light blur, one after another. Uses the individual
+   translate property so it never fights the elements' own transforms. */
+@keyframes art-rise {
+  from { opacity: 0; translate: 0 16px; filter: blur(8px); }
+  to   { opacity: 1; translate: 0 0; filter: none; }
+}
+
+.spiral__intro > *,
+.art-switch,
+.spiral__label {
+  animation: art-rise 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.art-switch { animation-delay: 100ms; }
+.spiral__intro > :nth-child(1) { animation-delay: 200ms; }
+.spiral__intro > :nth-child(2) { animation-delay: 320ms; }
+.spiral__intro > :nth-child(3) { animation-delay: 460ms; }
+.spiral__intro > :nth-child(4) { animation-delay: 580ms; }
+.spiral__label { animation-delay: 700ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spiral__intro > *,
+  .art-switch,
+  .spiral__label { animation: none; }
+}
 
 /* ---------- Responsive ---------- */
 

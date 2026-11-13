@@ -331,7 +331,7 @@ a {
   /* Scales with width and height, so short screens keep it in view */
   font-size: var(--font-size-hero);
   font-weight: var(--font-weight-display);
-  line-height: 1.04;
+  line-height: 1.1;
   text-wrap: balance;
   letter-spacing: var(--letter-spacing-display);
   color: var(--color-brand-forest-green);
@@ -364,38 +364,62 @@ a {
 .hw-ch {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.28em);
+  transform: translateY(0.22em);
+  filter: blur(6px);
   transition:
-    opacity 600ms ease,
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i) * 55ms);
+    opacity 700ms ease,
+    filter 800ms ease,
+    transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 38ms);
 }
 
 .hero-word.is-active .hw-ch {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 .hero-word.is-leaving .hw-ch {
   opacity: 0;
-  transform: translateY(-0.18em);
-  transition-duration: 500ms, 700ms;
+  transform: translateY(-0.14em);
+  filter: blur(6px);
+  transition-duration: 500ms, 500ms, 700ms;
   transition-delay: calc(var(--i) * 25ms);
 }
 
-/* Initial reveal: "Where" fades in, the word follows letter by letter,
-   then "Finds Its Home." settles in (held until the loader has gone) */
+/* Opening sequence (held until the loader has gone): the eyebrow, then
+   "Where", the accent word letter by letter, "Finds Its Home.", the
+   paragraphs and the buttons each rise softly out of a light blur,
+   one after another. */
 .hero__where,
-.hero__home {
+.hero__home,
+.hero__content.is-ready :is(.hero__eyebrow, .hero__description, .hero__actions) {
   opacity: 0;
-  transition: opacity 900ms ease;
+  translate: 0 16px;
+  filter: blur(8px);
+  transition:
+    opacity 900ms ease,
+    filter 1000ms ease,
+    translate 1200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero__title.is-in .hero__where { opacity: 1; }
-.hero__title.is-in .hero__home { opacity: 1; transition-delay: 1100ms; }
+.hero__where { display: inline-block; }
+.hero__home { display: inline-block; }
+
+.hero__title.is-in :is(.hero__where, .hero__home),
+.hero__content.is-in :is(.hero__eyebrow, .hero__description, .hero__actions) {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+.hero__title.is-in .hero__where { transition-delay: 120ms; }
+.hero__title.is-in .hero__home { transition-delay: 640ms; }
+.hero__content.is-in .hero__description { transition-delay: 820ms; }
+.hero__content.is-in .hero__actions { transition-delay: 980ms; }
 
 /* Before JS runs, show the headline as plain text */
-.hero__title:not(.is-ready) :is(.hero__where, .hero__home) { opacity: 1; }
+.hero__title:not(.is-ready) :is(.hero__where, .hero__home) { opacity: 1; translate: none; filter: none; }
 .hero__title:not(.is-ready) .hero-word:first-child .hw-ch { opacity: 1; transform: none; }
 
 .hero__description {
@@ -956,7 +980,7 @@ a {
 
   .hero__title {
     font-size: clamp(2.75rem, 12vw, 3.75rem);
-    line-height: 1.04;
+    line-height: 1.1;
   }
 
   .hero__description {
@@ -1040,6 +1064,18 @@ a {
   .brand__dot--draw,
   .brand__tool {
     animation: none !important;
+  }
+
+  /* reduced motion: content simply fades in, no rise or blur */
+  .hw-ch,
+  .hero__where,
+  .hero__home,
+  .hero__content :is(.hero__eyebrow, .hero__description, .hero__actions) {
+    translate: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: opacity 400ms ease !important;
+    transition-delay: 0ms !important;
   }
 
   .wire-line,

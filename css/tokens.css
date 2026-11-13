@@ -94,10 +94,10 @@
   --font-size-descriptor: var(--font-size-micro);
 
   /* Line heights */
-  --line-height-display: 1.02;
-  --line-height-heading: 1.06;
-  --line-height-heading-relaxed: 1.15;
-  --line-height-body: 1.7;
+  --line-height-display: 1.1;
+  --line-height-heading: 1.14;
+  --line-height-heading-relaxed: 1.22;
+  --line-height-body: 1.72;
   --line-height-label: 1.4;
 
   /* Letter spacing */

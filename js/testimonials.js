@@ -21,22 +21,6 @@
 
   total.textContent = pad(n);
 
-  // phones: each long note folds, with a link to read it in full
-  slides.forEach((s) => {
-    const full = s.querySelector(".kw-full");
-    if (!full) return;
-    const more = document.createElement("button");
-    more.type = "button";
-    more.className = "kw-more";
-    more.textContent = "Read the full note";
-    more.setAttribute("aria-expanded", "false");
-    more.addEventListener("click", () => {
-      const open = full.classList.toggle("is-open");
-      more.textContent = open ? "Show less" : "Read the full note";
-      more.setAttribute("aria-expanded", String(open));
-    });
-    full.after(more);
-  });
   slides.forEach((s, i) => s.setAttribute("aria-label", `${i + 1} of ${n}`));
 
   // a single testimonial needs no controls

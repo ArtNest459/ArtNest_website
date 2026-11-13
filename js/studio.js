@@ -1,22 +1,38 @@
 /* =========================================
    ARTNEST TREASURES — ABOUT / STUDIO PAGE
-   Fades each [data-reveal] block in once it scrolls into view.
+   Each [data-reveal] block rises softly out of a light blur once it
+   scrolls into view; blocks arriving together are staggered.
    Content stays fully visible without JavaScript.
    ========================================= */
 
 (() => {
+  // text blocks reveal line by line (each child rises in turn), like the
+  // homepage; the artworks and the Work in progress heading join in
+  document.querySelectorAll(".studio :is(.studio-artist__copy, .studio-practice__copy, .stall__copy)[data-reveal]").forEach((box) => {
+    box.removeAttribute("data-reveal");
+    [...box.children].forEach((c) => {
+      // plain paragraphs keep their body-copy style once is-inview is added
+      if (c.tagName === "P" && !c.className) c.classList.add("studio-copy");
+      c.setAttribute("data-reveal", "");
+    });
+  });
+  document.querySelectorAll(".studio :is(.studio-practice__art, .process__head > *)").forEach((n) => n.setAttribute("data-reveal", ""));
+
   const blocks = document.querySelectorAll(".studio [data-reveal]");
   if (!blocks.length || !("IntersectionObserver" in window)) return;
 
   document.documentElement.classList.add("has-reveal");
 
+  // blocks that come into view together rise one after another
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((entry, k) => {
+        entry.target.style.setProperty("--reveal-delay", `${Math.min(k, 8) * 110}ms`);
         entry.target.classList.add("is-inview");
         io.unobserve(entry.target);
-      }
-    });
+      });
   }, { threshold: 0.15, rootMargin: "0px 0px -5% 0px" });
 
   blocks.forEach((block) => io.observe(block));
@@ -180,7 +196,7 @@
 
   // "Dots" first, then "& Lines." — plays once
   const start = 400;
-  const gap = reduceMotion.matches ? 600 : 900; // "Dots" settles, then "& Lines." is drawn
+  const gap = reduceMotion.matches ? 600 : 450; // "Dots" settles, then "& Lines." follows
   setTimeout(() => parts[0].classList.add("is-in"), start);
   setTimeout(() => parts[1].classList.add("is-in"), start + gap);
 

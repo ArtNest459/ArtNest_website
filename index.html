@@ -34,6 +34,7 @@
   <script src="js/footer.js" defer></script>
   <script src="js/reels.js" defer></script>
   <script src="js/reveal.js" defer></script>
+  <script src="js/dot-pen.js" defer></script>
   <script src="js/hero-words.js" defer></script>
   <script src="js/portfolio.js" defer></script>
   <script src="js/loader.js" defer></script>
@@ -170,19 +171,17 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__container">
           <div class="hero__content">
-            <p class="hero__eyebrow">Art · Nature · People · Stories</p>
+            <p class="hero__eyebrow">Art · Nature · Architecture · Stories</p>
 
-            <!-- The accent word cycles Creativity → Imagination → Mindfulness →
-                 Inspiration → Stories (js/hero-words.js). Screen readers always
-                 hear the headline as "Where Creativity Finds Its Home." -->
+            <!-- The accent word cycles Creativity → Stories → Imagination
+                 (js/hero-words.js). Screen readers always hear the headline
+                 as "Where Creativity Finds Its Home." -->
             <h1 class="hero__title" id="hero-title" data-hero-words>
               <span class="hero__where">Where</span>
               <em class="hero__title-accent"><span class="visually-hidden">Creativity</span><span class="hero-words" aria-hidden="true">
                   <span class="hero-word is-active"><span class="hw-ch" style="--i:0">C</span><span class="hw-ch" style="--i:1">r</span><span class="hw-ch" style="--i:2">e</span><span class="hw-ch" style="--i:3">a</span><span class="hw-ch" style="--i:4">t</span><span class="hw-ch" style="--i:5">i</span><span class="hw-ch" style="--i:6">v</span><span class="hw-ch" style="--i:7">i</span><span class="hw-ch" style="--i:8">t</span><span class="hw-ch" style="--i:9">y</span></span>
-                  <span class="hero-word"><span class="hw-ch" style="--i:0">I</span><span class="hw-ch" style="--i:1">m</span><span class="hw-ch" style="--i:2">a</span><span class="hw-ch" style="--i:3">g</span><span class="hw-ch" style="--i:4">i</span><span class="hw-ch" style="--i:5">n</span><span class="hw-ch" style="--i:6">a</span><span class="hw-ch" style="--i:7">t</span><span class="hw-ch" style="--i:8">i</span><span class="hw-ch" style="--i:9">o</span><span class="hw-ch" style="--i:10">n</span></span>
-                  <span class="hero-word"><span class="hw-ch" style="--i:0">M</span><span class="hw-ch" style="--i:1">i</span><span class="hw-ch" style="--i:2">n</span><span class="hw-ch" style="--i:3">d</span><span class="hw-ch" style="--i:4">f</span><span class="hw-ch" style="--i:5">u</span><span class="hw-ch" style="--i:6">l</span><span class="hw-ch" style="--i:7">n</span><span class="hw-ch" style="--i:8">e</span><span class="hw-ch" style="--i:9">s</span><span class="hw-ch" style="--i:10">s</span></span>
-                  <span class="hero-word"><span class="hw-ch" style="--i:0">I</span><span class="hw-ch" style="--i:1">n</span><span class="hw-ch" style="--i:2">s</span><span class="hw-ch" style="--i:3">p</span><span class="hw-ch" style="--i:4">i</span><span class="hw-ch" style="--i:5">r</span><span class="hw-ch" style="--i:6">a</span><span class="hw-ch" style="--i:7">t</span><span class="hw-ch" style="--i:8">i</span><span class="hw-ch" style="--i:9">o</span><span class="hw-ch" style="--i:10">n</span></span>
                   <span class="hero-word"><span class="hw-ch" style="--i:0">S</span><span class="hw-ch" style="--i:1">t</span><span class="hw-ch" style="--i:2">o</span><span class="hw-ch" style="--i:3">r</span><span class="hw-ch" style="--i:4">i</span><span class="hw-ch" style="--i:5">e</span><span class="hw-ch" style="--i:6">s</span></span>
+                  <span class="hero-word"><span class="hw-ch" style="--i:0">I</span><span class="hw-ch" style="--i:1">m</span><span class="hw-ch" style="--i:2">a</span><span class="hw-ch" style="--i:3">g</span><span class="hw-ch" style="--i:4">i</span><span class="hw-ch" style="--i:5">n</span><span class="hw-ch" style="--i:6">a</span><span class="hw-ch" style="--i:7">t</span><span class="hw-ch" style="--i:8">i</span><span class="hw-ch" style="--i:9">o</span><span class="hw-ch" style="--i:10">n</span></span>
                 </span></em><br class="hero__break">
               <span class="hero__home">Finds Its Home.</span>
             </h1>
@@ -190,16 +189,13 @@
 
             <div class="hero__description">
               <p>
-                I’m Veda, the artist behind ArtNest Treasures. Inspired by nature,
-                architecture, and the beauty of everyday details, I create intricate
-                dot mandalas and expressive pen-and-ink art.
+                I’m Veda, an architect who finds her creative expression through art.
+                This is a space where curiosity, imagination and the little details
+                of everyday life come together.
               </p>
               <p>
-                Every creation reflects my journey of curiosity, creativity, and
-                discovery.
-              </p>
-              <p>
-                Explore my collection and discover a piece that speaks to you.
+                Every creative journey begins with a moment of inspiration.
+                I’d love to share mine with you.
               </p>
             </div>
 
@@ -225,13 +221,13 @@
       </section>
 
     <!-- Scroll-down cue -->
-    <a class="scroll-cue" href="#about" aria-label="Scroll down">
+    <a class="scroll-cue" href="#about" aria-label="Scroll to discover">
       <svg class="scroll-cue__ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <defs>
           <path id="scroll-cue-path" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/>
         </defs>
         <text>
-          <textPath href="#scroll-cue-path" textLength="236" lengthAdjust="spacing">SCROLL DOWN · SCROLL DOWN · </textPath>
+          <textPath href="#scroll-cue-path" textLength="236" lengthAdjust="spacing">SCROLL TO DISCOVER · </textPath>
         </text>
       </svg>
       <span class="scroll-cue__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -247,6 +243,10 @@
           </div>
 
           <div class="about__body">
+            <!-- Small looping dotting-pen mandala (js/dot-pen.js) -->
+            <div class="about__pen" aria-hidden="true">
+              <svg viewBox="-52 -52 104 104" focusable="false"></svg>
+            </div>
             <p class="about__statement">
               Art is a journey of <em>discovery</em>. Patterns reveal <em>harmony</em>,
               lines tell <em>stories</em>, and the smallest details hold <em>meaning</em>.
@@ -461,7 +461,6 @@
             <ul class="kw-track">
               <li class="kw-slide" aria-roledescription="slide">
                 <figure class="kw-card">
-                  <p class="kw-context">A gift for a teacher · “Nurturing growth under the gentle light of wisdom”</p>
                   <blockquote class="kw-quote">
                     <p class="kw-pull">“The owl, symbolizing wisdom and guidance, feels like the perfect tribute to a teacher.”</p>
                     <div class="kw-full">
@@ -473,12 +472,12 @@
                   <figcaption class="kw-by">
                     <span class="kw-mono" aria-hidden="true">SD</span>
                     <span class="kw-who"><strong>Shruti D</strong><span>Fremont, CA</span></span>
+                    <dl class="kw-about"><div><dt>Occasion</dt><dd>A gift for her daughter’s teacher</dd></div><div><dt>Artwork</dt><dd><em>Nurturing growth under the gentle light of wisdom</em></dd></div></dl>
                   </figcaption>
                 </figure>
               </li>
               <li class="kw-slide" aria-roledescription="slide">
                 <figure class="kw-card">
-                  <p class="kw-context">A piece made by her sister</p>
                   <blockquote class="kw-quote">
                     <p class="kw-pull">“Her ability to weave emotions into her art is truly remarkable.”</p>
                     <div class="kw-full">
@@ -489,12 +488,12 @@
                   <figcaption class="kw-by">
                     <span class="kw-mono" aria-hidden="true">MH</span>
                     <span class="kw-who"><strong>Megha Honna</strong><span>Raleigh, NC</span></span>
+                    <dl class="kw-about"><div><dt>Occasion</dt><dd>A piece made by her sister</dd></div></dl>
                   </figcaption>
                 </figure>
               </li>
               <li class="kw-slide" aria-roledescription="slide">
                 <figure class="kw-card">
-                  <p class="kw-context">Commissioned for an office</p>
                   <blockquote class="kw-quote">
                     <p class="kw-pull">“It has become the focal point of our cabin.”</p>
                     <div class="kw-full">
@@ -505,7 +504,8 @@
                   </blockquote>
                   <figcaption class="kw-by">
                     <span class="kw-mono" aria-hidden="true">SB</span>
-                    <span class="kw-who"><strong>Sheriff Builders</strong><span>Office commission</span></span>
+                    <span class="kw-who"><strong>Sheriff Builders</strong></span>
+                    <dl class="kw-about"><div><dt>Occasion</dt><dd>Commissioned for their office</dd></div></dl>
                   </figcaption>
                 </figure>
               </li>
