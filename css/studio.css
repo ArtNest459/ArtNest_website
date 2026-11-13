@@ -1123,7 +1123,7 @@
 .stall {
   position: relative;
   overflow: hidden;
-  padding: clamp(var(--space-8), 12vh, 160px) 0;
+  padding: clamp(var(--space-7), 8vh, var(--space-9)) 0;
   background: var(--color-brand-burnt-orange);
   color: var(--color-brand-warm-ivory);
 }
@@ -1199,18 +1199,21 @@
 }
 
 /* two photos, overlapping a little like prints laid on a table */
+/* three photos in an aligned grid: the ArtNest table across the top,
+   the two fairs side by side below. The gallery's width is tied to the
+   screen height so the whole section fits in one view. */
 .stall__gallery {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5) var(--space-4);
+  justify-self: center;
+  width: min(100%, 44rem, calc((100svh - 230px) * 0.98));
 }
 
-.stall__photo { margin: 0; display: flex; flex-direction: column; }
-.stall__photo--a figcaption { order: -1; margin: 0 0 var(--space-3); }
-.stall__photo--a { grid-column: 2 / 10; grid-row: 1; }
-.stall__photo--b { grid-column: 5 / 13; grid-row: 2; margin-top: -10%; position: relative; z-index: 1; }
-
-.stall__photo--a .stall-frame { transform: rotate(-1deg); }
-.stall__photo--b .stall-frame { transform: rotate(0.8deg); }
+.stall__photo { margin: 0; }
+.stall__photo--c { grid-column: 1 / -1; grid-row: 1; }
+.stall__photo--a { grid-column: 1; grid-row: 2; }
+.stall__photo--b { grid-column: 2; grid-row: 2; }
 
 /* a slim white gallery frame: a fine white border and a hairline */
 .stall-frame {
@@ -1229,18 +1232,21 @@
   box-shadow: 0 0 0 1px rgba(var(--ink-rgb, 46, 46, 43), 0.1);
 }
 
-.stall__photo:hover .stall-frame { transform: rotate(0deg) scale(1.02); }
+.stall__photo--c .stall-frame img {
+  aspect-ratio: 16 / 9;
+  object-position: 50% 40%;
+}
+
+.stall__photo:hover .stall-frame { transform: translateY(-3px); }
 
 .stall__photo figcaption {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   font-size: var(--font-size-caption);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   color: rgba(243, 217, 164, 0.9);
 }
 
-.stall__photo--a figcaption { padding-left: var(--space-2); }
-.stall__photo--b figcaption { text-align: right; padding-right: var(--space-2); }
 
 @media (max-width: 1024px) {
   .stall__grid { grid-template-columns: 1fr; }
@@ -1251,8 +1257,7 @@
   .stall { padding: var(--space-8) 0; }
   .stall__grid { padding-inline: var(--container-padding-mobile); }
   .stall-frame { padding: 5px; }
-  .stall__photo--a { grid-column: 1 / 12; }
-  .stall__photo--b { grid-column: 2 / 13; margin-top: -8%; }
+  .stall__gallery { width: 100%; gap: var(--space-4) var(--space-3); }
 }
 
 
