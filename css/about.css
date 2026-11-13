@@ -129,7 +129,7 @@
   margin: 0;
   font-size: clamp(1.125rem, 1.45vw, 1.4rem);
   line-height: 1.7;
-  color: rgba(46, 46, 43, 0.82);
+  color: rgba(var(--ink-rgb, 46, 46, 43), 0.82);
   text-wrap: pretty;
 }
 

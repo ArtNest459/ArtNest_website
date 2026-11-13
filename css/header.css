@@ -16,7 +16,7 @@
   z-index: 60;
   background-color: var(--color-background-primary);
   /* fine hairline under the bar */
-  border-bottom: var(--border-width-thin) solid rgba(46, 46, 43, 0.08);
+  border-bottom: var(--border-width-thin) solid rgba(var(--ink-rgb, 46, 46, 43), 0.08);
   transition:
     background-color 300ms ease,
     border-color 300ms ease;
@@ -50,8 +50,8 @@ html.is-scrolled .site-header__inner {
   max-width: min(1240px, calc(100% - 2 * var(--space-5)));
   margin-top: var(--space-3);
   padding: 8px 8px 8px var(--space-5);
-  background-color: rgba(248, 245, 236, 0.62);
-  border-color: rgba(46, 46, 43, 0.08);
+  background-color: rgba(var(--paper-rgb, 248, 245, 236), 0.62);
+  border-color: rgba(var(--ink-rgb, 46, 46, 43), 0.08);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
 }
@@ -182,7 +182,7 @@ html.menu-open .site-header__inner {
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  color: rgba(46, 46, 43, 0.72);
+  color: rgba(var(--ink-rgb, 46, 46, 43), 0.72);
   white-space: nowrap;
 }
 

@@ -70,7 +70,7 @@
   margin: var(--space-5) 0 0;
   font-size: var(--font-size-body);
   line-height: 1.7;
-  color: rgba(46, 46, 43, 0.72);
+  color: rgba(var(--ink-rgb, 46, 46, 43), 0.72);
 }
 
 .kw-controls {
@@ -86,7 +86,7 @@
   width: 52px;
   height: 52px;
   padding: 0;
-  border: 1px solid rgba(46, 46, 43, 0.25);
+  border: 1px solid rgba(var(--ink-rgb, 46, 46, 43), 0.25);
   border-radius: 50%;
   background: transparent;
   color: var(--color-neutral-charcoal);
@@ -126,8 +126,8 @@
   color: var(--color-neutral-charcoal);
 }
 
-.kw-count__sep { color: rgba(46, 46, 43, 0.35); }
-.kw-count [data-kw-total] { color: rgba(46, 46, 43, 0.45); }
+.kw-count__sep { color: rgba(var(--ink-rgb, 46, 46, 43), 0.35); }
+.kw-count [data-kw-total] { color: rgba(var(--ink-rgb, 46, 46, 43), 0.45); }
 
 /* ---------- Right: the quotes ---------- */
 
@@ -179,7 +179,7 @@
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-body-small);
   line-height: 1.8;
-  color: rgba(46, 46, 43, 0.78);
+  color: rgba(var(--ink-rgb, 46, 46, 43), 0.78);
 }
 
 .kw-full p:last-child { margin-bottom: 0; }
@@ -194,7 +194,7 @@
   max-width: 44rem;
   margin-top: var(--space-7);
   padding-top: var(--space-5);
-  border-top: 1px solid rgba(46, 46, 43, 0.12);
+  border-top: 1px solid rgba(var(--ink-rgb, 46, 46, 43), 0.12);
 }
 
 .kw-about {
@@ -264,7 +264,7 @@
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  color: rgba(46, 46, 43, 0.55);
+  color: rgba(var(--ink-rgb, 46, 46, 43), 0.55);
 }
 
 /* ---------- Responsive ---------- */

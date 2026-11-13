@@ -97,8 +97,6 @@ a {
   fill: none;
   stroke: #C9B597; /* warm sand, a shade deeper so it reads on ivory */
   stroke-width: 0.8; /* drawing units (≈1px on screen) */
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
   opacity: 0.24;
 }
 
@@ -115,17 +113,17 @@ a {
   z-index: 0;
   pointer-events: none;
   background: linear-gradient(90deg,
-    rgba(248, 245, 236, 0.7) 0%,
-    rgba(248, 245, 236, 0.6) 40%,
-    rgba(248, 245, 236, 0) 58%);
+    rgba(var(--paper-rgb, 248, 245, 236), 0.7) 0%,
+    rgba(var(--paper-rgb, 248, 245, 236), 0.6) 40%,
+    rgba(var(--paper-rgb, 248, 245, 236), 0) 58%);
 }
 
 @media (max-width: 768px) {
   .first-screen::after {
     background: linear-gradient(180deg,
-      rgba(248, 245, 236, 0.72) 0%,
-      rgba(248, 245, 236, 0.66) 48%,
-      rgba(248, 245, 236, 0) 64%);
+      rgba(var(--paper-rgb, 248, 245, 236), 0.72) 0%,
+      rgba(var(--paper-rgb, 248, 245, 236), 0.66) 48%,
+      rgba(var(--paper-rgb, 248, 245, 236), 0) 64%);
   }
 }
 
@@ -631,8 +629,8 @@ a {
 }
 
 
-/* --- Background template: draws itself in on load, then rests
-       at low opacity behind the column --- */
+/* --- Background template: always there, at low opacity behind the
+       column (no draw-in, so it never arrives late) --- */
 
 .mandala__wire {
   opacity: 0.5;
@@ -642,10 +640,6 @@ a {
   fill: none;
   stroke: var(--color-wireframe);
   stroke-width: 1.6;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: wire-draw 1600ms cubic-bezier(0.6, 0.05, 0.3, 1) forwards;
-  animation-delay: calc(var(--i) * 90ms + 200ms);
 }
 
 .wire-guide {
@@ -653,22 +647,15 @@ a {
   stroke: var(--color-wireframe-soft);
   stroke-width: 1.2;
   stroke-dasharray: 4 7;
-  opacity: 0;
-  animation: wire-fade 900ms ease 1200ms forwards;
 }
 
 .wire-spoke {
   stroke: var(--color-wireframe-soft);
   stroke-width: 1.2;
-  opacity: 0;
-  animation: wire-fade 700ms ease forwards;
-  animation-delay: calc(var(--i) * 30ms + 900ms);
 }
 
 .wire-node {
   fill: var(--color-neutral-soft-sage);
-  opacity: 0;
-  animation: wire-fade 800ms ease 1700ms forwards;
 }
 
 @keyframes wire-draw {

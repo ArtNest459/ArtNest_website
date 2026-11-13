@@ -305,14 +305,15 @@
   // The template's draw-in is held while the intro loader is showing,
   // so waiting for its final line keeps everything in sequence.
 
-  if (reduceMotion.matches || !lastTemplateLine) {
+  if (true) {
     // No draw-in animation to wait for: show the plate once the loader has gone
     const whenLoaded = () => {
-      if (!document.documentElement.classList.contains("is-loading")) return draw();
+      const go = () => setTimeout(draw, reduceMotion.matches ? 0 : 450);
+      if (!document.documentElement.classList.contains("is-loading")) return go();
       const mo = new MutationObserver(() => {
         if (!document.documentElement.classList.contains("is-loading")) {
           mo.disconnect();
-          draw();
+          go();
         }
       });
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
@@ -400,11 +401,7 @@
   window.addEventListener("resize", place);
   if ("ResizeObserver" in window) new ResizeObserver(place).observe(host);
 
-  const start = () => { place(); svg.classList.add("is-sketching"); };
-  if (plate.classList.contains("is-complete")) return start();
-  new MutationObserver((m, obs) => {
-    if (plate.classList.contains("is-complete")) { obs.disconnect(); start(); }
-  }).observe(plate, { attributes: true, attributeFilter: ["class"] });
+  // always shown (no sketch-in), so the background is there from the start
 })();
 
 

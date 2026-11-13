@@ -311,11 +311,11 @@
 .spiral__count {
   margin-left: var(--space-3);
   padding-left: var(--space-3);
-  border-left: 1px solid rgba(46, 46, 43, 0.15);
+  border-left: 1px solid rgba(var(--ink-rgb, 46, 46, 43), 0.15);
   font-size: var(--font-size-caption);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.1em;
-  color: rgba(46, 46, 43, 0.6);
+  color: rgba(var(--ink-rgb, 46, 46, 43), 0.6);
   white-space: nowrap;
 }
 
