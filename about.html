@@ -164,7 +164,7 @@
             <h1 class="studio-intro__title" id="studio-title" data-reveal>
               <span class="visually-hidden">A Creative World of Dots &amp; Lines.</span>
               <span aria-hidden="true">
-                A Creative World of
+                A Creative <br class="studio-intro__break">World of
                 <!-- "Dots" animates in, then "& Lines." — once (js/studio.js) -->
                 <span class="word-build" data-word-build>
                   <em class="word-build__part">Dots</em>
@@ -176,9 +176,10 @@
               <div class="studio-intro__text" data-reveal>
                 <p>
                   ArtNest Treasures is my little creative world where art,
-                  architecture and everyday moments come together. Through intricate
+                  architecture and everyday moments come together.
+                  <span class="studio-intro__more">Through intricate
                   dot mandalas and expressive pen-and-ink drawings, I explore patterns,
-                  symmetry and the quiet beauty hidden in the details around me.
+                  symmetry and the quiet beauty hidden in the details around me.</span>
                 </p>
                 <p>
                   Every creation is an expression of curiosity, patience and imagination,
@@ -187,6 +188,12 @@
               </div>
 
               <p class="studio-intro__tagline" data-reveal>Where creativity finds its home.</p>
+
+              <!-- mobile only: the same pair of buttons as the home screen -->
+              <div class="studio-intro__actions" data-reveal>
+                <a class="button-primary" href="art.html" data-decode>Explore Art</a>
+                <a class="button-secondary" href="#meet-veda" data-decode>Meet Veda</a>
+              </div>
             </div>
 
             <!-- Decorative: leaf sprig whose leaflets
@@ -202,7 +209,7 @@
       </section>
 
       <!-- 2 · Meet the artist -->
-      <section class="studio-artist" aria-labelledby="artist-title">
+      <section class="studio-artist" id="meet-veda" aria-labelledby="artist-title">
         <div class="studio-wrap studio-artist__grid">
           <figure class="studio-artist__portrait" data-reveal>
             <img src="images/veda-kannure-portrait.jpg" width="980" height="1605" decoding="async"
