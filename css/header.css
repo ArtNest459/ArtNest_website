@@ -886,27 +886,18 @@ html {
   }
 
   .site-menu__meta {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-5);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-5) var(--space-4);
   }
 
+  /* Say Hello and Follow side by side, so the QR code can sit under
+     Instagram at full size and the menu still fits without scrolling */
   .site-menu__group {
-    grid-column: 1 / -1;
+    align-content: start;
   }
 
-  /* Follow: the QR code sits beside the link, so the whole menu fits
-     one screen without scrolling */
-  .site-menu__group:not(.site-menu__group--hello) {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto 1fr;
-    column-gap: var(--space-4);
-  }
-
-  .site-menu__meta a.menu-qr {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    justify-items: center;
-    margin-top: 0;
+  .menu-qr span {
+    letter-spacing: 0.02em;
   }
 
   .site-menu__lead {
@@ -938,10 +929,6 @@ html {
     padding-block: 2px;
   }
 
-  .site-menu__lead {
-    display: none;
-  }
-
   .site-menu__meta {
     gap: var(--space-4);
     padding-top: var(--space-4);
@@ -949,12 +936,6 @@ html {
 
   .site-menu__label {
     margin-bottom: var(--space-1);
-  }
-
-  .menu-qr img {
-    width: 56px;
-    height: 56px;
-    padding: 6px;
   }
 
   .site-menu__tools {
@@ -978,7 +959,7 @@ html {
     padding-top: var(--space-3);
   }
 
-  .menu-qr span {
+  .site-menu__lead {
     display: none;
   }
 }
