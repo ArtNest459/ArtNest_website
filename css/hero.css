@@ -962,15 +962,17 @@ a {
     padding-block: var(--space-4) var(--space-5);
   }
 
-  /* fills the screen below the header; any spare height is shared evenly */
+  /* fills the screen below the header: mandala at the top left with the
+     copy close beneath it, the pair centred in any spare height */
   .hero__container {
     grid-template-columns: 1fr;
-    align-content: space-evenly;
+    align-content: center;
     padding-inline: var(--container-padding-mobile);
-    gap: var(--space-5);
+    gap: 24px; /* below the mandala, on every phone */
   }
 
   .hero__eyebrow {
+    margin-top: 12px;
     margin-bottom: var(--space-3);
   }
 
@@ -978,6 +980,11 @@ a {
     margin-bottom: var(--space-4);
     font-size: clamp(2.75rem, 12vw, 3.75rem);
     line-height: 1.1;
+  }
+
+  /* three lines: Where / Creativity / Finds Its Home. */
+  .hero__where {
+    display: block;
   }
 
   .hero__description {
@@ -990,9 +997,10 @@ a {
 
   .hero__illustration {
     order: -1;
-    /* takes the height the copy (about 400px) leaves free on this screen */
-    width: clamp(128px, 100svh - var(--header-h, 77px) - 470px, min(84vw, 440px));
-    margin: 0;
+    justify-self: start;
+    /* small, using the height the copy leaves free on this screen */
+    width: clamp(112px, 22svh, 210px);
+    margin: 0 0 0 -4px; /* the plate's edge lines up with the text */
   }
 
   /* Explore Art + Meet Veda: equal halves of one row */
@@ -1023,10 +1031,6 @@ a {
     padding-block: var(--space-3) var(--space-4);
   }
 
-  .hero__container {
-    gap: var(--space-4);
-  }
-
   .hero__eyebrow {
     font-size: var(--font-size-micro);
     letter-spacing: 0.06em;
@@ -1039,7 +1043,12 @@ a {
   }
 
   .hero__illustration {
-    width: clamp(112px, 100svh - var(--header-h, 77px) - 440px, 84vw);
+    width: clamp(84px, 15svh, 112px);
+  }
+
+  .hero__actions > a {
+    min-height: 48px;
+    padding-block: 12px;
   }
 }
 

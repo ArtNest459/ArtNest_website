@@ -2,12 +2,14 @@
    ARTNEST TREASURES — HOME PAGE TYPE ON MOBILE
    Every text size on phones comes from one scale:
    12 · 14 · 16 · 18 · 20 · 24 · 28 · 32
-     32  hero and section titles, signature
+     32  section titles, signature
      24  artwork titles, testimonial pull quotes
      20  quotes, names, italic accents
      16  reading text
      14  supporting text, buttons
      12  labels and captions
+   The hero is the one exception: a large headline that scales with the
+   screen, under a very small label.
    Loaded last, on the home page only. The menu and footer, shared by all
    pages, follow the same scale in css/header.css and css/footer.css.
    ========================================= */
@@ -30,8 +32,33 @@
     --font-size-loader: var(--type-32);
   }
 
+  /* Hero: the headline leads, everything around it is quiet */
+  .hero__title {
+    margin-bottom: clamp(14px, 2.8svh, 28px);
+    font-size: min(17vw, 7.6svh);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__eyebrow {
+    gap: var(--space-2);
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.06em;
+  }
+
+  .hero__eyebrow::before {
+    width: 20px;
+  }
+
+  .hero__description {
+    max-width: 34rem;
+    margin-bottom: clamp(20px, 3.8svh, 40px);
+    font-size: var(--type-14);
+    line-height: 1.65;
+  }
+
   /* 32: titles */
-  .hero__title,
   .about__statement,
   .portfolio__title,
   .studio-reels__title,
@@ -72,7 +99,6 @@
   }
 
   /* 16: reading text */
-  .hero__description,
   .about__support,
   .kw-sub,
   .kw-about dd em {
@@ -88,7 +114,6 @@
 
   /* 12: labels */
   .brand__descriptor,
-  .hero__eyebrow,
   .about__sign-caption {
     font-size: var(--type-12);
   }
@@ -104,19 +129,15 @@
 
 /* Short phones: one step down, so the hero still fits the screen */
 @media (max-width: 768px) and (max-height: 740px) {
+  .hero__title {
+    font-size: min(17vw, 7.2svh);
+  }
+
   .hero__description {
-    font-size: var(--type-14);
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   .studio-reels__quote p {
     font-size: var(--type-18);
-  }
-}
-
-/* very narrow phones: the hero label may wrap */
-@media (max-width: 349px) {
-  .hero__eyebrow {
-    white-space: normal;
   }
 }
