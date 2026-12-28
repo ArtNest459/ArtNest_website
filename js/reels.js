@@ -25,6 +25,15 @@
     });
   });
 
+  // iPhones in Low Power Mode block autoplay until the visitor touches
+  // the page: start the reels on screen at the first touch
+  if (!reduce) {
+    document.addEventListener("touchend", () => videos.forEach((v) => {
+      const r = v.getBoundingClientRect();
+      if (v.paused && !v.dataset.userPaused && r.bottom > 0 && r.top < window.innerHeight) play(v);
+    }), { once: true, passive: true });
+  }
+
   if (!("IntersectionObserver" in window)) {
     if (!reduce) videos.forEach(play);
     return;
@@ -41,4 +50,9 @@
   }, { threshold: 0.1 });
 
   videos.forEach((v) => io.observe(v));
+
+  // lets css/reels.css clear the back-to-top button off the reels on mobile
+  new IntersectionObserver(([e]) => {
+    document.documentElement.classList.toggle("in-studio", e.isIntersecting);
+  }, { rootMargin: "-50% 0px -50% 0px" }).observe(document.querySelector(".studio-reels"));
 })();

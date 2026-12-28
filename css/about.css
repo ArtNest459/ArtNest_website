@@ -493,6 +493,12 @@
 }
 
 @media (max-width: 768px) {
+  /* the hidden picture frame can reach past a phone's edge: keep it
+     from widening the page */
+  .about {
+    overflow-x: clip;
+  }
+
   .about__inner {
     padding-inline: var(--container-padding-mobile);
   }

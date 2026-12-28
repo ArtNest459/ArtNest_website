@@ -4,6 +4,8 @@
    piece. The section is pinned while scrolling: each stretch of scroll
    brings the next work forward; after the last, the page moves on. Click a side card (or a dot, arrow key, swipe)
    to bring it forward; click the front card to view it full size.
+   On mobile the works are a vertical stack instead (css/portfolio.css):
+   normal scrolling slides each card up over the last; tap to view.
    ========================================= */
 
 (() => {
@@ -24,6 +26,10 @@
   const runway = section.closest(".portfolio-scroll");
   const STEP = 0.6; // screen-heights of scrolling per artwork
 
+  // mobile: vertical stack of cards instead of the pinned carousel
+  const stackMQ = window.matchMedia("(max-width: 768px)");
+  const stacked = () => stackMQ.matches;
+
   /* ---------- Dots ---------- */
   const dots = cards.map((card, i) => {
     const b = document.createElement("button");
@@ -37,15 +43,36 @@
   });
   total.textContent = pad(n);
 
+  // WhatsApp purchase enquiry with the artwork named in the message
+  const enquireHref = (title) => {
+    const num = window.ARTNEST_WHATSAPP;
+    const msg = title
+      ? `Hi Veda, I'd love to buy "${title}". Is it available?`
+      : "Hi Veda, I'd love to buy one of your artworks. Which pieces are available?";
+    return num ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}` : "#contact";
+  };
+
   /* ---------- Layout ---------- */
   const layout = () => {
+    if (stacked()) {
+      // every card is reachable; the CSS places them
+      cards.forEach((card, i) => {
+        card.style.zIndex = String(i + 1);
+        card.style.pointerEvents = "";
+        card.classList.toggle("is-active", i === active);
+        card.tabIndex = 0;
+        card.removeAttribute("aria-hidden");
+      });
+      const ask = section.querySelector("[data-enquire]");
+      if (ask) ask.href = enquireHref(); // below all the works: no single piece
+      return;
+    }
     const w = cards[0].offsetWidth;
-    const narrow = window.innerWidth < 769;
     cards.forEach((card, i) => {
       const o = i - active; // linear order, no wrap-around (matches scrolling)
       const a = Math.abs(o), sign = Math.sign(o);
-      const near = narrow ? 0.86 : 1.06;          // spacing to the first neighbour
-      const far = narrow ? 0.5 : 0.62;            // spacing beyond it
+      const near = 1.06;          // spacing to the first neighbour
+      const far = 0.62;            // spacing beyond it
       const x = a === 0 ? 0 : sign * (w * near + (a - 1) * w * far);
       card.style.setProperty("--x", `${x.toFixed(1)}px`);
       card.style.setProperty("--z", `${-a * 120}px`);
@@ -87,14 +114,44 @@
     section.dataset.ready = "1";
     active = i;
     layout();
+    // mobile stack: have the next pictures ready before they slide in
+    if (stacked()) cards.slice(i + 1, i + 3).forEach((c) => { c.querySelector("img").loading = "eager"; });
     setBackdrop();
   };
 
   /* ---------- Scroll drives the carousel ---------- */
   const sizeRunway = () => {
-    if (runway) runway.style.height = `${window.innerHeight * (1 + n * STEP)}px`;
+    if (runway) runway.style.height = stacked() ? "" : `${window.innerHeight * (1 + n * STEP)}px`;
+  };
+
+  /* ---------- Mobile stack ---------- */
+  const track = section.querySelector(".portfolio__track");
+  let stick = []; // px from the top of the screen where each card rests
+  // equal heights, so a card fully covers the one behind it
+  const sizeStack = () => {
+    track.style.removeProperty("--work-h");
+    if (!stacked()) return;
+    cards.forEach((card, i) => card.style.setProperty("--i", i));
+    const h = Math.max(...cards.map((card) => card.offsetHeight));
+    track.style.setProperty("--work-h", `${h}px`);
+    stick = cards.map((card) => parseFloat(getComputedStyle(card).top) || 0);
+  };
+  // how far each card has slid over the one before it; returns the front card
+  const updateStack = () => {
+    const tops = cards.map((card) => card.getBoundingClientRect().top);
+    const h = cards[0].offsetHeight;
+    const sticky = getComputedStyle(cards[0]).position === "sticky";
+    let depth = 0, front = 0;
+    for (let i = n - 1; i >= 0; i--) {
+      cards[i].style.setProperty("--d", sticky ? Math.min(depth, 3).toFixed(3) : 0);
+      const cover = i === 0 ? 0 : Math.min(1, Math.max(0, 1 - (tops[i] - stick[i]) / h));
+      if (!front && cover > 0.5) front = i;
+      depth += cover;
+    }
+    return front;
   };
   const indexFromScroll = () => {
+    if (stacked()) return updateStack();
     const top = runway.getBoundingClientRect().top;
     const travel = runway.offsetHeight - window.innerHeight;
     const p = Math.min(1, Math.max(0, -top / travel));
@@ -102,8 +159,14 @@
   };
   // jump the page to the scroll position that shows artwork i
   const scrollToIndex = (i) => {
-    const travel = runway.offsetHeight - window.innerHeight;
-    const y = runway.getBoundingClientRect().top + window.scrollY + ((i + 0.5) / n) * travel;
+    let y;
+    if (stacked()) {
+      const gap = parseFloat(getComputedStyle(cards[0]).marginBottom) || 0;
+      y = track.getBoundingClientRect().top + window.scrollY + i * (cards[0].offsetHeight + gap) - (stick[i] || 80);
+    } else {
+      const travel = runway.offsetHeight - window.innerHeight;
+      y = runway.getBoundingClientRect().top + window.scrollY + ((i + 0.5) / n) * travel;
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
   };
@@ -121,7 +184,7 @@
 
   /* ---------- Interaction ---------- */
   cards.forEach((card, i) => {
-    card.addEventListener("click", () => (i === active ? openViewer(i) : go(i)));
+    card.addEventListener("click", () => (stacked() || i === active ? openViewer(i) : go(i)));
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(i); }
     });
@@ -137,7 +200,7 @@
   const stage = section.querySelector(".portfolio__stage");
   stage.addEventListener("pointerdown", (e) => { downX = e.clientX; dragged = false; });
   stage.addEventListener("pointerup", (e) => {
-    if (downX === null) return;
+    if (downX === null || stacked()) return;
     const dx = e.clientX - downX;
     downX = null;
     if (Math.abs(dx) > 50) { dragged = true; go(active + (dx < 0 ? 1 : -1)); }
@@ -166,17 +229,9 @@
   const lbDesc = dialog.querySelector(".lightbox__desc");
   let viewing = 0;
 
-  // WhatsApp purchase enquiry with the artwork named in the message
-  const enquireHref = (title) => {
-    const num = window.ARTNEST_WHATSAPP;
-    const msg = title
-      ? `Hi Veda, I'd love to buy "${title}". Is it available?`
-      : "Hi Veda, I'd love to buy one of your artworks. Which pieces are available?";
-    return num ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}` : "#contact";
-  };
   const lbBuy = dialog.querySelector("[data-enquire-piece]");
   section.querySelectorAll("[data-enquire]").forEach((a) => {
-    a.href = enquireHref(cards[active].querySelector(".work__title").textContent);
+    a.href = enquireHref(stacked() ? "" : cards[active].querySelector(".work__title").textContent);
   });
 
   const showInViewer = (i) => {
@@ -216,7 +271,10 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  window.addEventListener("resize", () => { sizeRunway(); layout(); });
+  const refresh = () => { sizeRunway(); sizeStack(); layout(); if (stacked()) show(updateStack()); };
+  window.addEventListener("resize", refresh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   sizeRunway();
+  sizeStack();
   show(runway ? indexFromScroll() : 0);
 })();

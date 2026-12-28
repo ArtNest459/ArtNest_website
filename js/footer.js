@@ -12,19 +12,14 @@
   // year
   footer.querySelectorAll("[data-year]").forEach((n) => { n.textContent = new Date().getFullYear(); });
 
-  // wordmark: scale so its widest line spans exactly the content width
-  // (one line on wide screens, two stacked lines on small ones)
+  // wordmark: one line on every screen, scaled to span the content width
   const mark = footer.querySelector(".site-footer__wordmark");
   const fit = () => {
     if (!mark) return;
     mark.style.fontSize = "100px";
     const box = mark.parentElement, cs = getComputedStyle(box);
     const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const spans = [...mark.querySelectorAll("span")];
-    const stacked = spans.length && getComputedStyle(spans[0]).display === "block";
-    const widest = stacked
-      ? Math.max(...spans.map((s) => { s.style.display = "inline"; const w = s.getBoundingClientRect().width; s.style.display = ""; return w; }))
-      : mark.getBoundingClientRect().width;
+    const widest = mark.getBoundingClientRect().width;
     mark.style.fontSize = `${Math.floor(((100 * avail) / widest) * 100) / 100}px`;
   };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);

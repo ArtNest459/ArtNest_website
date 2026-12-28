@@ -673,3 +673,168 @@
     white-space: nowrap;
   }
 }
+
+/* ---------- Mobile: a stack of cards ----------
+   No pinning or side swipe: the works follow one another down the page.
+   Each card sticks below the top bar and the next slides up over it,
+   while the ones behind ease back like a deck (--i, --d and --work-h are
+   set by js/portfolio.js). Tap a card to view it full size. */
+@media (max-width: 768px) {
+  .portfolio-scroll {
+    height: auto;
+  }
+
+  .portfolio {
+    --card-w: min(100vw - 2 * var(--container-padding-mobile), 440px);
+    --stack-gap: 16svh; /* scroll distance each card rests before the next arrives */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+    --stack-top: calc(var(--header-h, 77px) + var(--space-4)); /* heading clears the top bar */
+    padding-top: var(--stack-top);
+    padding-bottom: var(--space-8);
+    overflow: visible; /* a clipped parent would stop the cards sticking */
+  }
+
+  /* The blurred artwork stays behind the stack: the backdrop spans the
+     section, and its layers stick inside it, so they can never spill
+     over the section that follows */
+  .portfolio__backdrop {
+    display: grid;
+    overflow: clip;
+  }
+
+  .portfolio__bg,
+  .portfolio__backdrop::before,
+  .portfolio__backdrop::after {
+    grid-area: 1 / 1;
+    align-self: start;
+    position: sticky;
+    inset: 0 auto auto;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  /* heading above the cards, buttons after the last one */
+  .portfolio__head {
+    display: contents;
+  }
+
+  .portfolio__intro {
+    padding-inline: var(--container-padding-mobile);
+  }
+
+  .portfolio__ctas {
+    order: 2;
+    width: auto;
+    margin: calc(var(--space-6) - var(--stack-gap)) var(--container-padding-mobile) 0;
+  }
+
+  /* back-to-top would sit on the cards: it returns after this section */
+  html.nav-portfolio .to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .portfolio__nav,
+  .work__see {
+    display: none;
+  }
+
+  .portfolio__stage {
+    display: block;
+    order: 1;
+    margin-top: var(--space-6);
+    perspective: none;
+    touch-action: auto;
+  }
+
+  .portfolio__track {
+    /* keeps the last card's margin inside, so the whole deck lets go
+       together once that card has landed */
+    display: flow-root;
+    height: auto;
+    transform-style: flat;
+    counter-reset: work;
+  }
+
+  .work {
+    position: sticky;
+    top: calc(var(--header-h, 77px) + var(--space-2) + var(--i, 0) * 8px);
+    left: auto;
+    height: var(--work-h, auto);
+    margin: 0 auto var(--stack-gap);
+    transform: none;
+    filter: none;
+    opacity: 1;
+    transition: none;
+    counter-increment: work;
+  }
+
+  .work__card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    transform: scale(calc(1 - var(--d, 0) * 0.035));
+    transform-origin: 50% 0;
+    box-shadow: 0 -10px 30px -14px rgba(0, 0, 0, 0.45);
+  }
+
+  /* cards further back dim a little */
+  .work__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #12100E;
+    opacity: calc(var(--d, 0) * 0.14);
+    pointer-events: none;
+  }
+
+  .work__frame {
+    aspect-ratio: auto;
+    height: min(var(--card-w) - 30px, 100svh - var(--header-h, 77px) - 230px);
+  }
+
+  /* a <source> would take the first grid row and push the image down */
+  .work__frame source {
+    display: none;
+  }
+
+  .work__cat {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .work__cat::after {
+    content: counter(work, decimal-leading-zero);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+    color: rgba(var(--ink-rgb, 46, 46, 43), 0.6);
+  }
+}
+
+/* Phones on their side are too short for a stack: a plain list */
+@media (max-width: 768px) and (max-height: 520px) {
+  .portfolio {
+    --stack-gap: var(--space-5);
+  }
+
+  .work {
+    position: relative;
+    top: auto;
+  }
+
+  .work__frame {
+    height: calc(var(--card-w) * 0.7);
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .work__card {
+    transform: none;
+  }
+}
